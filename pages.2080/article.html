@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article - SPIST</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../spist/styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <link rel="stylesheet" href="article.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <a href="../spist/index.html" class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>SPIST</span>
+                </a>
+                
+                <button class="mobile-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <div class="nav-right">
+                    <ul class="nav-menu">
+                        <li><a href="../spist/index.html">Home</a></li>
+                        <li><a href="news.html" class="active">News</a></li>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                    </ul>
+                    
+                    <div class="nav-actions">
+                        <button class="search-btn" aria-label="Search">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Campus Selector -->
+        <div class="campus-bar">
+            <div class="container">
+                <div class="campus-links">
+                    <a href="../anabu/index.html" class="campus-link">
+                        <i class="fas fa-map-marker-alt"></i> Anabu Campus
+                    </a>
+                    <a href="../carsadangbago/index.html" class="campus-link">
+                        <i class="fas fa-map-marker-alt"></i> Carsadang Bago Campus
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Article Content -->
+    <main class="article-page">
+        <div class="container">
+            <!-- Loading State -->
+            <div id="loading" class="loading-state">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Loading article...</p>
+            </div>
+
+            <!-- Article Content -->
+            <article id="articleContent" class="article-detail" style="display: none;">
+                <!-- Breadcrumb -->
+                <nav class="breadcrumb">
+                    <a href="../spist/index.html"><i class="fas fa-home"></i> Home</a>
+                    <span>/</span>
+                    <a href="news.html">News</a>
+                    <span>/</span>
+                    <span id="breadcrumbTitle">Article</span>
+                </nav>
+
+                <!-- Article Header -->
+                <header class="article-header">
+                    <div class="article-badges" id="articleBadges"></div>
+                    <h1 id="articleTitle" class="article-title"></h1>
+                    <div class="article-meta">
+                        <span class="meta-item">
+                            <i class="fas fa-user"></i>
+                            <span id="articleAuthor"></span>
+                        </span>
+                        <span class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span id="articleDate"></span>
+                        </span>
+                        <span class="meta-item">
+                            <i class="fas fa-tag"></i>
+                            <span id="articleCategory"></span>
+                        </span>
+                    </div>
+                </header>
+
+                <!-- Article Image -->
+                <div id="articleImageContainer" class="article-image-container" style="display: none;">
+                    <img id="articleImage" alt="">
+                </div>
+
+                <!-- Article Body -->
+                <div id="articleBody" class="article-body"></div>
+
+                <!-- Share Section -->
+                <div class="article-share">
+                    <h3>Share this article</h3>
+                    <div class="share-buttons">
+                        <button class="share-btn facebook" onclick="shareArticle('facebook')">
+                            <i class="fab fa-facebook-f"></i>
+                            Facebook
+                        </button>
+                        <button class="share-btn linkedin" onclick="shareArticle('linkedin')">
+                            <i class="fab fa-linkedin-in"></i>
+                            LinkedIn
+                        </button>
+                        <button class="share-btn copy" onclick="copyArticleLink()">
+                            <i class="fas fa-link"></i>
+                            Copy Link
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Back Button -->
+                <div class="article-navigation">
+                    <a href="news.html" class="btn-back">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to News
+                    </a>
+                </div>
+            </article>
+
+            <!-- Error State -->
+            <div id="errorState" class="error-state" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h2>Article Not Found</h2>
+                <p>The article you're looking for doesn't exist or has been removed.</p>
+                <a href="news.html" class="btn-back">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to News
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>SPIST</span>
+                    </div>
+                    <p>Home of the Spistians. For more than 26 years, we've been shaping future leaders through quality education.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/spistofficial" aria-label="Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/spistofficial" aria-label="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@spist8592/featured" aria-label="YouTube" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Tia Maria Bldg., E. Aguinaldo Highway, Anabu 2-A, Imus, Cavite</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>(02) 1234-5678</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>inquiry@spist.edu.ph</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 SPIST. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Share Notification Toast -->
+    <div id="shareToast" class="share-toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="../spist/main.js?v=20260122"></script>
+    <script src="article.js"></script>
+    
+    <!-- Chatbot Widget -->
+    <link rel="stylesheet" href="../spist/chatbot-widget.css?v=20260122">
+    <script src="../spist/analytics-tracker.js?v=20260122"></script>
+    <script src="../spist/chatbot-widget.js?v=20260122"></script>
+</body>
+</html>

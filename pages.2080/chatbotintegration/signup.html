@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPIST Administration System - Sign Up</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="chatbotinteg.css">
+    <link rel="stylesheet" href="ui-enhancements.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <!-- SPIST Logo -->
+                <div class="spist-logo">
+                    <img src="../../spist logo.png" alt="SPIST Logo" class="logo-img">
+                </div>
+                <h1>SPIST Administration System</h1>
+                <p>Create New Account - Chatbot Management</p>
+            </div>
+            
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="fullName" placeholder="Enter your full name" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" placeholder="Enter your SPIST email address" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Create a password" required>
+                        <i class="fas fa-eye toggle-password" id="togglePassword"></i>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="confirmPassword" placeholder="Re-enter your password" required>
+                        <i class="fas fa-eye toggle-password" id="toggleConfirmPassword"></i>
+                    </div>
+                    <!-- Password match indicator -->
+                    <span class="password-match" id="passwordMatch">
+                        <i class="fas fa-check-circle"></i> Passwords match
+                    </span>
+                </div>
+                
+                <!-- Terms and Conditions -->
+                <div class="form-group terms-group">
+                    <div class="terms-checkbox">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">
+                            I agree to the <a href="#" class="terms-link">Terms of Service</a> and 
+                            <a href="#" class="terms-link">Privacy Policy</a>
+                        </label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="login-btn" id="signupBtn">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+                
+                <!-- Already have account -->
+                <div class="account-links">
+                    <p>Already have an account? <a href="login.html" class="signup-link">Sign In</a></p>
+                </div>
+            </form>
+            
+            <div class="login-footer">
+                <p><a href="gateaway.html"><i class="fas fa-arrow-left"></i> Back to Gateway</a> | <a href="../../spist/index.html"><i class="fas fa-home"></i> Main Website</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="ui-enhancements.js"></script>
+    <script src="signup.js"></script>
+    <script src="chatbot-admin-auth.js"></script>
+    
+    <!-- Chatbot Widget -->
+    <link rel="stylesheet" href="../../spist/chatbot-widget.css?v=20260123">
+    <script src="../../spist/chatbot-widget.js?v=20260123"></script>
+</body>
+</html>

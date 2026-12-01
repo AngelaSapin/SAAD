@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPIST Administration System - Gateway</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="chatbotinteg.css">
+</head>
+<body>
+    <div class="login-container">
+        <!-- Left Sidebar with Logo & Info -->
+        <div class="login-sidebar">
+            <div class="sidebar-overlay"></div>
+            
+            <div class="logo-container">
+                <img src="../../spist logo.png" class="logo-image" alt="SPIST Logo">
+                <h1>Southern Philippines Institute of Science and Technology</h1>
+                <p style="margin-top: 1rem; font-size: 1.1rem;">Chatbot Management Portal</p>
+            </div>
+            
+            <div class="sidebar-footer">
+                <p class="tagline">Home of the Spistians</p>
+                <a href="../../spist/index.html" style="color: white; text-decoration: none; margin-top: 1rem; display: inline-block; opacity: 0.9; transition: opacity 0.3s;"><i class="fas fa-home"></i> Back to Main Website</a>
+            </div>
+        </div>
+        
+        <!-- Right Side - Simple Button with Background Image -->
+        <div class="login-main">
+            <div class="login-box">
+                <div class="login-header">
+                    <h2>SPIST Administration System</h2>
+                </div>
+                
+                <button class="btn btn-primary" id="proceedToLoginBtn">
+                    <i class="fas fa-sign-in-alt"></i> Proceed to Login
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="gateway.js"></script>
+    <script src="chatbot-admin-auth.js"></script>
+    
+    <!-- Chatbot Widget -->
+    <link rel="stylesheet" href="../../spist/chatbot-widget.css?v=20260123">
+    <script src="../../spist/chatbot-widget.js?v=20260123"></script>
+</body>
+</html>

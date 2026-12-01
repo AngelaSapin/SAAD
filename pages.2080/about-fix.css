@@ -1,0 +1,47 @@
+/* Emergency scrollbar fix - Add this after all other stylesheets if needed */
+
+/* Hide all scrollbars but keep functionality */
+* {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
+
+*::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+/* But keep the main body scrollbar visible */
+html::-webkit-scrollbar {
+    display: block;
+    width: 12px;
+}
+
+html::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+html::-webkit-scrollbar-thumb {
+    background: var(--color-primary);
+    border-radius: 6px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary-dark);
+}
+
+/* Ensure no horizontal overflow anywhere */
+html, body {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+}
+
+body * {
+    max-width: 100%;
+}
+
+/* Fix container widths */
+.container, .about-content, .section, .about-section {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+

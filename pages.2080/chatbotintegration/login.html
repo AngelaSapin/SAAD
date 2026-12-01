@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPIST Administration System - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="chatbotinteg.css">
+    <link rel="stylesheet" href="ui-enhancements.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <!-- SPIST Logo -->
+                <div class="spist-logo">
+                    <img src="../../spist logo.png" alt="SPIST Logo" class="logo-img">
+                </div>
+                <h1>SPIST Administration System</h1>
+                <p>Chatbot Management Portal</p>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Email Address</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="username" placeholder="Enter your SPIST email address" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                        <i class="fas fa-eye toggle-password" id="toggleLoginPassword"></i>
+                    </div>
+                </div>
+                
+                <!-- Forgot Password Link -->
+                <div class="form-options">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">Remember me</label>
+                    </div>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="login-btn" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </button>
+                
+                <!-- Show Credentials Button -->
+                <button type="button" class="google-btn" onclick="showCredentialsModal()" style="margin-top: 12px; border: 2px dashed #4CAF50; color: #1c6e1f;">
+                    <i class="fas fa-key"></i> Show Default Credentials
+                </button>
+                
+                <!-- Divider -->
+                <div class="divider">
+                    <span>or continue with</span>
+                </div>
+                
+                <!-- Google Sign In Button -->
+                <button type="button" class="google-btn" id="googleLoginBtn">
+                    <i class="fab fa-google"></i> Sign in with Google
+                </button>
+                
+                <!-- Don't have account and Sign Up Links -->
+                <div class="account-links">
+                    <p>Don't have an account? <a href="signup.html" class="signup-link">Sign Up</a></p>
+                </div>
+            </form>
+            
+            <div class="login-footer">
+                <p><a href="gateaway.html"><i class="fas fa-arrow-left"></i> Back to Gateway</a> | <a href="../../spist/index.html"><i class="fas fa-home"></i> Main Website</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="ui-enhancements.js"></script>
+    <script src="login.js"></script>
+    <script src="chatbot-admin-auth.js"></script>
+    
+    <!-- Chatbot Widget -->
+    <link rel="stylesheet" href="../../spist/chatbot-widget.css?v=20260123">
+    <script src="../../spist/chatbot-widget.js?v=20260123"></script>
+</body>
+</html>

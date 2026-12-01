@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers, Apprenticeships & Internships - SPIST</title>
+    <meta name="description" content="SPIST Career Development - Internship and Apprenticeship Programs">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../spist/styles.css?v=20260610">
+    <link rel="stylesheet" href="pages.css?v=20260610">
+    <style>
+        .program-card {
+            background: var(--bg-card);
+            padding: 35px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px var(--shadow);
+            border-top: 4px solid var(--color-primary);
+            transition: all 0.3s ease;
+        }
+        
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px var(--shadow-lg);
+        }
+        
+        .program-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .program-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+        }
+        
+        .program-header h3 {
+            color: var(--color-primary);
+            font-size: 1.6rem;
+            margin: 0;
+        }
+        
+        .objectives-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+        
+        .objectives-list li {
+            padding: 15px 0;
+            padding-left: 40px;
+            position: relative;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        .objectives-list li::before {
+            content: "►";
+            position: absolute;
+            left: 10px;
+            color: var(--color-primary);
+            font-size: 0.8rem;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        
+        .highlight-box h4 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .legal-section {
+            background: var(--bg-tertiary);
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #0066cc;
+            margin: 25px 0;
+        }
+        
+        .legal-section h5 {
+            color: #0066cc;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+        
+        .legal-section p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .benefit-card {
+            background: var(--bg-tertiary);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .benefit-card:hover {
+            background: var(--color-primary);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .benefit-card i {
+            font-size: 2rem;
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+        
+        .benefit-card:hover i {
+            color: white;
+        }
+        
+        .cta-banner {
+            background: linear-gradient(135deg, #1a472a, #2d8659);
+            color: white;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .cta-banner h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .btn-white {
+            display: inline-block;
+            padding: 15px 35px;
+            background: white;
+            color: var(--color-primary);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-white:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <a href="../spist/index.html" class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>SPIST</span>
+                </a>
+                
+                <button class="mobile-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <div class="nav-right">
+                    <ul class="nav-menu">
+                        <li><a href="../spist/index.html">Home</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="careers.html" class="active">Careers</a></li>
+                    </ul>
+                    
+                    <div class="nav-actions">
+                        <button class="search-btn" aria-label="Search">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Campus Selector -->
+        <div class="campus-bar">
+            <div class="container">
+                <div class="campus-links">
+                    <a href="../anabu/index.html" class="campus-link">
+                        <i class="fas fa-map-marker-alt"></i> Anabu Campus
+                    </a>
+                    <a href="../carsadangbago/index.html" class="campus-link">
+                        <i class="fas fa-map-marker-alt"></i> Carsadang Bago Campus
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="page-hero" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); padding: 4rem 0 3rem; text-align: center; color: white !important;">
+        <div class="container">
+            <h1 style="font-size: 2.5rem; margin-bottom: 15px; font-weight: 700; color: white !important;">
+                <i class="fas fa-briefcase"></i> Careers, Apprenticeships & Internships
+            </h1>
+            <p style="font-size: 1.2rem; opacity: 0.95; color: white !important;">Building your future through hands-on experience</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section" style="padding: 60px 0;">
+        <div class="container">
+            <!-- Internship Program -->
+            <div class="program-card">
+                <div class="program-header">
+                    <div class="program-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div>
+                        <h3>Internship Program</h3>
+                        <p style="color: var(--text-secondary); margin: 0;">Practical training for SPIST students</p>
+                    </div>
+                </div>
+                
+                <h4 style="color: var(--color-primary); margin-top: 25px; margin-bottom: 15px;">
+                    <i class="fas fa-target"></i> General Objectives:
+                </h4>
+                <ul class="objectives-list">
+                    <li>To provide students with practical work experience in their chosen field of study</li>
+                    <li>To bridge the gap between academic learning and real-world application</li>
+                    <li>To develop professional skills, work ethics, and industry knowledge</li>
+                    <li>To establish connections between students and potential employers</li>
+                    <li>To enhance employability through hands-on training and skill development</li>
+                    <li>To allow students to explore career paths and make informed career decisions</li>
+                </ul>
+
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <i class="fas fa-certificate"></i>
+                        <h5>Certification</h5>
+                        <p>Earn official internship certificates</p>
+                    </div>
+                    <div class="benefit-card">
+                        <i class="fas fa-users"></i>
+                        <h5>Networking</h5>
+                        <p>Build professional connections</p>
+                    </div>
+                    <div class="benefit-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h5>Experience</h5>
+                        <p>Gain real-world skills</p>
+                    </div>
+                    <div class="benefit-card">
+                        <i class="fas fa-handshake"></i>
+                        <h5>Job Opportunities</h5>
+                        <p>Potential employment offers</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Legal Framework -->
+            <div class="legal-section">
+                <h5><i class="fas fa-gavel"></i> Legal Framework: Republic Act No. 7722</h5>
+                <p>
+                    In accordance with <strong>Republic Act No. 7722</strong>, also known as the "Higher Education Act of 1994," 
+                    SPIST's internship program is designed to provide students with supervised practical training that complements 
+                    their academic curriculum. This ensures that our students receive quality education that meets national standards 
+                    while preparing them for professional careers.
+                </p>
+                <p style="margin-top: 10px;">
+                    The program adheres to CHED (Commission on Higher Education) guidelines for internship and on-the-job training, 
+                    ensuring that all participating students are properly supervised, evaluated, and protected throughout their 
+                    internship period.
+                </p>
+            </div>
+
+            <!-- Apprenticeship Program -->
+            <div class="program-card">
+                <div class="program-header">
+                    <div class="program-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div>
+                        <h3>Apprenticeship Program</h3>
+                        <p style="color: var(--text-secondary); margin: 0;">Technical and vocational skills training</p>
+                    </div>
+                </div>
+                
+                <h4 style="color: var(--color-primary); margin-top: 25px; margin-bottom: 15px;">
+                    <i class="fas fa-wrench"></i> Program Highlights:
+                </h4>
+                <ul class="objectives-list">
+                    <li>Structured learning combining classroom instruction with on-the-job training</li>
+                    <li>Industry-recognized certification upon completion</li>
+                    <li>Mentorship from experienced professionals in the field</li>
+                    <li>Allowance or compensation during training period (for qualified programs)</li>
+                    <li>Focus on technical skills development in specific trades</li>
+                    <li>Compliance with TESDA (Technical Education and Skills Development Authority) standards</li>
+                </ul>
+            </div>
+
+            <!-- Call to Action -->
+            <div class="cta-banner">
+                <h3><i class="fas fa-rocket"></i> Ready to Launch Your Career?</h3>
+                <p style="font-size: 1.1rem; margin-bottom: 25px; opacity: 0.95;">
+                    Connect with our Student Affairs office to learn more about internship and apprenticeship opportunities
+                </p>
+                <a href="contact.html" class="btn-white">
+                    <i class="fas fa-envelope"></i> Contact OSAS
+                </a>
+            </div>
+
+            <!-- Additional Information -->
+            <div class="highlight-box">
+                <h4><i class="fas fa-info-circle"></i> How to Apply</h4>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="padding: 10px 0; padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0;">1.</span>
+                        Consult with your Department Head or Program Coordinator
+                    </li>
+                    <li style="padding: 10px 0; padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0;">2.</span>
+                        Submit required documents to the Office of Student Affairs (OSAS)
+                    </li>
+                    <li style="padding: 10px 0; padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0;">3.</span>
+                        Attend orientation and training sessions
+                    </li>
+                    <li style="padding: 10px 0; padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0;">4.</span>
+                        Complete placement process with partner companies/organizations
+                    </li>
+                    <li style="padding: 10px 0; padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0;">5.</span>
+                        Begin your internship/apprenticeship and regular reporting
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Contact Section -->
+            <div style="background: var(--bg-card); padding: 35px; border-radius: 12px; box-shadow: 0 4px 15px var(--shadow); margin-top: 40px;">
+                <h3 style="color: var(--color-primary); text-align: center; margin-bottom: 25px;">
+                    <i class="fas fa-phone-alt"></i> Get in Touch
+                </h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; text-align: center;">
+                    <div>
+                        <h5 style="color: var(--color-primary); margin-bottom: 10px;">Student Affairs (OSAS)</h5>
+                        <p style="color: var(--text-secondary);">
+                            <i class="fas fa-envelope"></i><br>
+                            <a href="mailto:studentaffairs@spist.edu.ph" style="color: var(--text-secondary);">studentaffairs@spist.edu.ph</a>
+                        </p>
+                    </div>
+                    <div>
+                        <h5 style="color: var(--color-primary); margin-bottom: 10px;">Dean's Office</h5>
+                        <p style="color: var(--text-secondary);">
+                            <i class="fas fa-envelope"></i><br>
+                            <a href="mailto:collegedept@spist.edu.ph" style="color: var(--text-secondary);">collegedept@spist.edu.ph</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>SPIST</span>
+                    </div>
+                    <p>Home of the Spistians. For more than 26 years, we've been shaping future leaders through quality education.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/spistofficial" aria-label="Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/spistofficial" aria-label="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@spist8592/featured" aria-label="YouTube" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> Tia Maria Bldg., E. Aguinaldo Highway, Anabu 2-A, Imus</li>
+                        <li><i class="fas fa-phone"></i> (046) 471-1067</li>
+                        <li><i class="fas fa-envelope"></i> inquiry@spist.edu.ph</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SPIST. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../spist/main.js?v=20260610"></script>
+    <!-- Chatbot Widget -->
+    <link rel="stylesheet" href="../spist/chatbot-widget.css?v=20260122">
+    <script src="../spist/analytics-tracker.js?v=20260122"></script>
+    <script src="../spist/chatbot-widget.js?v=20260122"></script>
+</body>
+</html>

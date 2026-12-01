@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News & Updates - SPIST</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../spist/styles.css?v=20260610">
+    <link rel="stylesheet" href="news.css?v=20260610">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <a href="../spist/index.html" class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>SPIST</span>
+                </a>
+                
+                <button class="mobile-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <div class="nav-right">
+                    <ul class="nav-menu">
+                        <li><a href="../spist/index.html">Home</a></li>
+                        <li><a href="news.html" class="active">News</a></li>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                    </ul>
+                    
+                    <div class="nav-actions">
+                        <button class="search-btn" aria-label="Search">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- News Hero Section -->
+    <section class="news-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1><i class="fas fa-newspaper"></i> News & Updates</h1>
+                <p>Stay informed with the latest news, announcements, and updates from SPIST</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="news-section">
+        <div class="container">
+            <!-- Search and Filter -->
+            <div class="news-controls">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search news articles...">
+                </div>
+                
+                <!-- Campus Filter (Main Category) -->
+                <div class="filter-section">
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.75rem; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">
+                        <i class="fas fa-map-marker-alt"></i> Campus
+                    </h4>
+                    <div class="filter-buttons">
+                        <button class="filter-btn campus-filter active" data-campus="all">
+                            <i class="fas fa-globe"></i> All Campuses
+                        </button>
+                        <button class="filter-btn campus-filter" data-campus="anabu">
+                            <i class="fas fa-map-marker-alt"></i> Anabu
+                        </button>
+                        <button class="filter-btn campus-filter" data-campus="carsadangbago">
+                            <i class="fas fa-map-marker-alt"></i> Carsadang Bago
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Category Filter (Sub Category) -->
+                <div class="filter-section">
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.75rem; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">
+                        <i class="fas fa-filter"></i> Category
+                    </h4>
+                    <div class="filter-buttons">
+                        <button class="filter-btn category-filter active" data-category="all">
+                            <i class="fas fa-th"></i> All Categories
+                        </button>
+                        <button class="filter-btn category-filter" data-category="Academic">
+                            <i class="fas fa-graduation-cap"></i> Academic
+                        </button>
+                        <button class="filter-btn category-filter" data-category="Campus News">
+                            <i class="fas fa-building"></i> Campus News
+                        </button>
+                        <button class="filter-btn category-filter" data-category="Admissions">
+                            <i class="fas fa-user-plus"></i> Admissions
+                        </button>
+                        <button class="filter-btn category-filter" data-category="General">
+                            <i class="fas fa-info-circle"></i> General
+                        </button>
+                        <button class="filter-btn category-filter" data-category="Announcements">
+                            <i class="fas fa-bullhorn"></i> Announcements
+                        </button>
+                        <button class="filter-btn category-filter" data-category="Events">
+                            <i class="fas fa-calendar"></i> Events
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured News -->
+            <div id="featuredNews" class="featured-news">
+                <!-- Featured articles will be loaded here -->
+            </div>
+
+            <!-- All News Grid -->
+            <div class="news-grid" id="newsGrid">
+                <!-- News articles will be loaded here -->
+            </div>
+
+            <!-- Pagination Controls -->
+            <div id="paginationContainer" class="pagination-container" style="display: none;">
+                <div class="pagination-info">
+                    <p>Showing <span id="showingFrom">1</span> - <span id="showingTo">6</span> of <span id="totalArticles">0</span> articles</p>
+                </div>
+                <div class="pagination-buttons" id="paginationButtons">
+                    <!-- Pagination buttons will be generated here -->
+                </div>
+                <div class="pagination-options">
+                    <label for="articlesPerPage">Articles per page:</label>
+                    <select id="articlesPerPage">
+                        <option value="6">6</option>
+                        <option value="9" selected>9</option>
+                        <option value="12">12</option>
+                        <option value="18">18</option>
+                        <option value="all">All</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="loading-state">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Loading news articles...</p>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state" style="display: none;">
+                <i class="fas fa-newspaper"></i>
+                <h3>No articles found</h3>
+                <p>Try adjusting your search or filter criteria</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>SPIST</span>
+                    </div>
+                    <p>Home of the Spistians. For more than 26 years, we've been shaping future leaders through quality education.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/spistofficial" aria-label="Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/spistofficial" aria-label="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@spist8592/featured" aria-label="YouTube" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Tia Maria Bldg., E. Aguinaldo Highway, Anabu 2-A, Imus, Cavite</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>(02) 1234-5678</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>inquiry@spist.edu.ph</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 SPIST. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../spist/main.js?v=20260610"></script>
+    <script src="news.js?v=20260610"></script>
+    <!-- Chatbot Widget -->
+    <link rel="stylesheet" href="../spist/chatbot-widget.css?v=20260122">
+    <script src="../spist/analytics-tracker.js?v=20260122"></script>
+    <script src="../spist/chatbot-widget.js?v=20260122"></script>
+</body>
+</html>
