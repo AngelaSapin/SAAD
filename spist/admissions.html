@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admissions - SPIST</title>
+    <meta name="description" content="SPIST Admissions - Requirements for Kindergarten, Elementary, Junior High, Senior High, and College">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../spist/styles.css?v=20260610">
+    <link rel="stylesheet" href="pages.css?v=20260610">
+    <style>
+        .requirements-section {
+            margin: 40px 0;
+        }
+        
+        .level-card {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--color-primary);
+            box-shadow: 0 4px 15px var(--shadow);
+            transition: all 0.3s ease;
+        }
+        
+        .level-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px var(--shadow-lg);
+        }
+        
+        .level-card h3 {
+            color: var(--color-primary);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .requirements-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .requirements-list li {
+            padding: 12px 0;
+            padding-left: 35px;
+            position: relative;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .requirements-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .requirements-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--color-primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 30px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .info-box h4 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .info-box ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+        
+        .info-box li {
+            padding: 8px 0;
+            position: relative;
+        }
+        
+        .info-box li::before {
+            content: "►";
+            position: absolute;
+            left: -20px;
+        }
+        
+        .note-box {
+            background: var(--bg-tertiary);
+            border-left: 4px solid #ffa500;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .note-box strong {
+            color: #ffa500;
+        }
+        
+        .cta-section {
+            text-align: center;
+            padding: 50px 0;
+            background: var(--bg-card);
+            border-radius: 12px;
+            margin: 40px 0;
+        }
+        
+        .cta-section h3 {
+            color: var(--color-primary);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .btn-large {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-large:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        
+        .btn-large i {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <a href="../spist/index.html" class="logo">
+                    <img src="../spist logo.png" alt="SPIST Logo" class="logo-img">
+                    <span>SPIST</span>
+                </a>
+                
+                <button class="mobile-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <div class="nav-right">
+                    <ul class="nav-menu">
+                        <li><a href="../spist/index.html">Home</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="admissions.html" class="active">Admissions</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                    </ul>
+                    
+                    <div class="nav-actions">
+                        <button class="search-btn" aria-label="Search">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Campus Selector -->
+        <div class="campus-bar">
+            <div class="container">
+                <div class="campus-links">
+                    <a href="../anabu/index.html" class="campus-link">
+                        <i class="fas fa-map-marker-alt"></i> Anabu Campus
+                    </a>
+                    <a href="../carsadangbago/index.html" class="campus-link">
+                        <i class="fas fa-map-marker-alt"></i> Carsadang Bago Campus
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="page-hero" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); padding: 4rem 0 3rem; text-align: center; color: white !important;">
+        <div class="container">
+            <h1 style="font-size: 2.5rem; margin-bottom: 15px; font-weight: 700; color: white !important;">
+                <i class="fas fa-user-graduate"></i> Admissions
+            </h1>
+            <p style="font-size: 1.2rem; opacity: 0.95; color: white !important;">Join the SPIST family - Requirements and enrollment information</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section" style="padding: 60px 0;">
+        <div class="container">
+            <h2 style="text-align: center; color: var(--color-primary); margin-bottom: 40px;">
+                <i class="fas fa-clipboard-list"></i> Admission Requirements
+            </h2>
+
+            <!-- Kindergarten -->
+            <div class="level-card">
+                <h3><i class="fas fa-child"></i> Kindergarten</h3>
+                <ul class="requirements-list">
+                    <li>Original NSO/PSA Birth Certificate</li>
+                    <li>Photocopy of Parent's ID</li>
+                    <li>2 pcs 2x2 ID Picture (white background)</li>
+                    <li>Certificate of Good Moral Character (from previous school if transferee)</li>
+                </ul>
+            </div>
+
+            <!-- Elementary -->
+            <div class="level-card">
+                <h3><i class="fas fa-book-reader"></i> Elementary (Grades 1-6)</h3>
+                <ul class="requirements-list">
+                    <li>Original NSO/PSA Birth Certificate</li>
+                    <li>Photocopy of Parent's ID</li>
+                    <li>2 pcs 2x2 ID Picture (white background)</li>
+                    <li>Report Card (Form 138) - Original Copy</li>
+                    <li>Certificate of Good Moral Character - Original Copy</li>
+                    <li>Certificate of Transfer Credential (for transferees)</li>
+                </ul>
+            </div>
+
+            <!-- Junior High School -->
+            <div class="level-card">
+                <h3><i class="fas fa-school"></i> Junior High School (Grades 7-10)</h3>
+                <ul class="requirements-list">
+                    <li>Original NSO/PSA Birth Certificate</li>
+                    <li>Photocopy of Student's & Parent's ID</li>
+                    <li>2 pcs 2x2 ID Picture (white background)</li>
+                    <li>Report Card (Form 138) - Original Copy</li>
+                    <li>Certificate of Good Moral Character - Original Copy</li>
+                    <li>Certificate of Transfer Credential (for transferees)</li>
+                </ul>
+            </div>
+
+            <!-- Senior High School -->
+            <div class="level-card">
+                <h3><i class="fas fa-graduation-cap"></i> Senior High School (Grades 11-12)</h3>
+                <ul class="requirements-list">
+                    <li>Original NSO/PSA Birth Certificate</li>
+                    <li>Photocopy of Student's & Parent's ID</li>
+                    <li>2 pcs 2x2 ID Picture (white background)</li>
+                    <li>Report Card (Form 138) - Original Copy</li>
+                    <li>Certificate of Good Moral Character - Original Copy</li>
+                    <li>Certificate of Transfer Credential (for transferees)</li>
+                    <li>Junior High School Completion Certificate (for Grade 11 entrants)</li>
+                </ul>
+            </div>
+
+            <!-- College -->
+            <div class="level-card">
+                <h3><i class="fas fa-university"></i> College</h3>
+                <ul class="requirements-list">
+                    <li>Original NSO/PSA Birth Certificate</li>
+                    <li>Photocopy of Student's & Parent's ID</li>
+                    <li>2 pcs 2x2 ID Picture (white background)</li>
+                    <li>Senior High School Report Card (Form 138) - Original Copy</li>
+                    <li>Certificate of Good Moral Character - Original Copy</li>
+                    <li>Honorable Dismissal / Transfer Credential (for transferees)</li>
+                    <li>Transcript of Records (for transferees)</li>
+                    <li>Senior High School Diploma (for freshmen)</li>
+                </ul>
+            </div>
+
+            <!-- Important Notes -->
+            <div class="info-box">
+                <h4><i class="fas fa-info-circle"></i> Important Notes:</h4>
+                <ul>
+                    <li>All documents must be submitted in a long brown envelope with student's name</li>
+                    <li>Incomplete requirements may delay the enrollment process</li>
+                    <li>Entrance examination may be required for certain programs</li>
+                    <li>Slots are limited - enroll early to secure your spot</li>
+                </ul>
+            </div>
+
+            <div class="note-box">
+                <p><strong><i class="fas fa-exclamation-triangle"></i> Note:</strong> For transferees, ensure that all clearances from your previous school are settled before submitting requirements. The Certificate of Transfer Credential must clearly state that you are "eligible to enroll" and have no pending obligations.</p>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="cta-section">
+                <h3><i class="fas fa-envelope-open-text"></i> Ready to Apply?</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 30px; font-size: 1.1rem;">
+                    Contact our Registrar's Office for more information and to start your enrollment
+                </p>
+                <a href="contact.html" class="btn-large">
+                    <i class="fas fa-phone-alt"></i> Contact Registrar's Office
+                </a>
+            </div>
+
+            <!-- Additional Information -->
+            <div style="margin-top: 50px; padding: 30px; background: var(--bg-card); border-radius: 12px; border: 2px solid var(--color-primary);">
+                <h3 style="color: var(--color-primary); margin-bottom: 20px; text-align: center;">
+                    <i class="fas fa-calendar-alt"></i> Enrollment Period
+                </h3>
+                <p style="text-align: center; color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 15px;">
+                    Enrollment for Academic Year 2025-2026 is now open!
+                </p>
+                <p style="text-align: center; color: var(--text-secondary);">
+                    <strong>Contact:</strong> <a href="tel:09083627882" style="color: var(--color-primary);">0908-362-7882</a> | 
+                    <a href="mailto:registrar@spist.edu.ph" style="color: var(--color-primary);">registrar@spist.edu.ph</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <img src="../spist logo.png" alt="SPIST Logo" class="logo-img">
+                        <span>SPIST</span>
+                    </div>
+                    <p>Home of the Spistians. For more than 26 years, we've been shaping future leaders through quality education.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/spistofficial" aria-label="Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/spistofficial" aria-label="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@spist8592/featured" aria-label="YouTube" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> Tia Maria Bldg., E. Aguinaldo Highway, Anabu 2-A, Imus</li>
+                        <li><i class="fas fa-phone"></i> (046) 471-1067</li>
+                        <li><i class="fas fa-envelope"></i> inquiry@spist.edu.ph</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SPIST. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../spist/main.js?v=20260610"></script>
+    <!-- Chatbot Widget -->
+    <link rel="stylesheet" href="../spist/chatbot-widget.css?v=20260304">
+    <script src="../spist/analytics-tracker.js?v=20260122"></script>
+    <script src="../spist/chatbot-widget.js?v=20250614b"></script>
+</body>
+</html>

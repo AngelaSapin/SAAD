@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - SPIST</title>
+    <meta name="description" content="Get in touch with SPIST - Contact information for all departments">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../spist/styles.css?v=20260610">
+    <link rel="stylesheet" href="pages.css?v=20260610">
+    <style>
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .contact-card {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 4px solid var(--color-primary);
+            box-shadow: 0 4px 15px var(--shadow);
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px var(--shadow-lg);
+        }
+        
+        .contact-card h3 {
+            color: var(--color-primary);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin: 15px 0;
+            color: var(--text-secondary);
+        }
+        
+        .contact-info-item i {
+            color: var(--color-primary);
+            font-size: 1.2rem;
+            margin-top: 3px;
+            min-width: 20px;
+        }
+        
+        .contact-info-item a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .contact-info-item a:hover {
+            color: var(--color-primary);
+            text-decoration: underline;
+        }
+        
+        .social-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            background: var(--bg-tertiary);
+            border-radius: 20px;
+            margin: 5px;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-badge:hover {
+            background: var(--color-primary);
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .social-badge i {
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <a href="../spist/index.html" class="logo">
+                    <img src="../spist logo.png" alt="SPIST Logo" class="logo-img">
+                    <span>SPIST</span>
+                </a>
+                
+                <button class="mobile-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <div class="nav-right">
+                    <ul class="nav-menu">
+                        <li><a href="../spist/index.html">Home</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="contact.html" class="active">Contact</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                    </ul>
+                    
+                    <div class="nav-actions">
+                        <button class="search-btn" aria-label="Search">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Campus Selector -->
+        <div class="campus-bar">
+            <div class="container">
+                <div class="campus-links">
+                    <a href="../anabu/index.html" class="campus-link">
+                        <i class="fas fa-map-marker-alt"></i> Anabu Campus
+                    </a>
+                    <a href="../carsadangbago/index.html" class="campus-link">
+                        <i class="fas fa-map-marker-alt"></i> Carsadang Bago Campus
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="page-hero" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); padding: 4rem 0 3rem; text-align: center; color: white !important;">
+        <div class="container">
+            <h1 style="font-size: 2.5rem; margin-bottom: 15px; font-weight: 700; color: white !important;">
+                <i class="fas fa-envelope"></i> Contact Us
+            </h1>
+            <p style="font-size: 1.2rem; opacity: 0.95; color: white !important;">Get in touch with our different departments</p>
+        </div>
+    </section>
+
+    <!-- Contact Content -->
+    <section class="section" style="padding: 60px 0;">
+        <div class="container">
+            <h2 style="text-align: center; color: var(--color-primary); margin-bottom: 40px;">
+                <i class="fas fa-building"></i> SPIST Contact Details
+            </h2>
+            
+            <div class="contact-grid">
+                <!-- Registrar's Office -->
+                <div class="contact-card">
+                    <h3><i class="fas fa-file-alt"></i> Registrar's Office</h3>
+                    <div class="contact-info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <a href="tel:09083627882">0908-362-7882</a>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <a href="mailto:registrar@spist.edu.ph">registrar@spist.edu.ph</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Treasury Office -->
+                <div class="contact-card">
+                    <h3><i class="fas fa-coins"></i> Treasury Office</h3>
+                    <div class="contact-info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <a href="tel:09054100658">0905-410-0658</a>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fab fa-facebook"></i>
+                        <div>
+                            <a href="https://www.facebook.com/spist.financedepartment" target="_blank" class="social-badge">
+                                <i class="fab fa-facebook"></i> Spist- Finance Department
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Marketing Department -->
+                <div class="contact-card">
+                    <h3><i class="fas fa-bullhorn"></i> Marketing</h3>
+                    <div class="contact-info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <a href="tel:09171328042">0917-132-8042</a> / 
+                            <a href="tel:09171221919">0917-122-1919</a>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <a href="mailto:spistmarketing@spist.edu.ph">spistmarketing@spist.edu.ph</a>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fab fa-facebook"></i>
+                        <div>
+                            <a href="https://www.facebook.com/spistofficial" target="_blank" class="social-badge">
+                                <i class="fab fa-facebook"></i> SPIST Official
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IT Department -->
+                <div class="contact-card">
+                    <h3><i class="fas fa-laptop-code"></i> IT Department</h3>
+                    <div class="contact-info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <a href="mailto:informationtechnology@spist.edu.ph">informationtechnology@spist.edu.ph</a>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fab fa-facebook"></i>
+                        <div>
+                            <a href="https://www.facebook.com/spistinformationtechnology" target="_blank" class="social-badge">
+                                <i class="fab fa-facebook"></i> SPIST Information Technology
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OSAS -->
+                <div class="contact-card">
+                    <h3><i class="fas fa-users"></i> OSAS</h3>
+                    <div class="contact-info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <a href="mailto:studentaffairs@spist.edu.ph">studentaffairs@spist.edu.ph</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dean's Office -->
+                <div class="contact-card">
+                    <h3><i class="fas fa-user-tie"></i> Dean's Office</h3>
+                    <div class="contact-info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <a href="mailto:collegedept@spist.edu.ph">collegedept@spist.edu.ph</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Campus Location -->
+            <div style="margin-top: 60px; padding: 40px; background: var(--bg-card); border-radius: 12px; box-shadow: 0 4px 15px var(--shadow);">
+                <h2 style="text-align: center; color: var(--color-primary); margin-bottom: 30px;">
+                    <i class="fas fa-map-marker-alt"></i> Visit Us
+                </h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; text-align: center;">
+                    <div>
+                        <h4 style="color: var(--color-primary); margin-bottom: 15px;">Main Office</h4>
+                        <p style="color: var(--text-secondary);">
+                            <i class="fas fa-building"></i><br>
+                            Tia Maria Bldg., E. Aguinaldo Highway<br>
+                            Anabu 2-A, Imus, Cavite
+                        </p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--color-primary); margin-bottom: 15px;">Office Hours</h4>
+                        <p style="color: var(--text-secondary);">
+                            <i class="fas fa-clock"></i><br>
+                            Monday - Friday: 8:00 AM - 5:00 PM<br>
+                            Saturday: 8:00 AM - 12:00 NN
+                        </p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--color-primary); margin-bottom: 15px;">Main Contact</h4>
+                        <p style="color: var(--text-secondary);">
+                            <i class="fas fa-phone"></i><br>
+                            <a href="tel:(046)4711067" style="color: var(--text-secondary);">(046) 471-1067</a><br>
+                            <a href="mailto:inquiry@spist.edu.ph" style="color: var(--text-secondary);">inquiry@spist.edu.ph</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <img src="../spist logo.png" alt="SPIST Logo" class="logo-img">
+                        <span>SPIST</span>
+                    </div>
+                    <p>Home of the Spistians. For more than 26 years, we've been shaping future leaders through quality education.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/spistofficial" aria-label="Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/spistofficial" aria-label="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@spist8592/featured" aria-label="YouTube" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> Tia Maria Bldg., E. Aguinaldo Highway, Anabu 2-A, Imus</li>
+                        <li><i class="fas fa-phone"></i> (046) 471-1067</li>
+                        <li><i class="fas fa-envelope"></i> inquiry@spist.edu.ph</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SPIST. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../spist/main.js?v=20260610"></script>
+    <!-- Chatbot Widget -->
+    <link rel="stylesheet" href="../spist/chatbot-widget.css?v=20260304">
+    <script src="../spist/analytics-tracker.js?v=20260122"></script>
+    <script src="../spist/chatbot-widget.js?v=20250614b"></script>
+</body>
+</html>
