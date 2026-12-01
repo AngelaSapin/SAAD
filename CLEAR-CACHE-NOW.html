@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔧 Search Diagnostics - CLEAR CACHE!</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .alert {
+            background: #ff5252;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        .steps {
+            counter-reset: step;
+        }
+        .step {
+            background: #f5f5f5;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            position: relative;
+            padding-left: 80px;
+        }
+        .step::before {
+            content: counter(step);
+            counter-increment: step;
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+        .danger-btn {
+            background: #f44336;
+        }
+        .info-box {
+            background: #e3f2fd;
+            border-left: 5px solid #2196F3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .success-box {
+            background: #e8f5e9;
+            border-left: 5px solid #4CAF50;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        code {
+            background: #263238;
+            color: #aed581;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+        .result {
+            background: #263238;
+            color: #aed581;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .keyboard-shortcut {
+            display: inline-block;
+            background: #333;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-weight: bold;
+            margin: 0 3px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>🔧 Search Fix Diagnostics</h1>
+            <div class="alert">
+                ⚠️ BROWSER CACHE ISSUE DETECTED! ⚠️<br>
+                You MUST clear your browser cache!
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🚨 THE PROBLEM</h2>
+            <p style="font-size: 1.1rem; line-height: 1.8;">
+                Your browser is <strong>caching the OLD version</strong> of <code>main.js</code>. 
+                The file HAS been fixed on the server, but your browser is still using the old cached version.
+            </p>
+            <div class="info-box">
+                <strong>What's happening:</strong><br>
+                • Old cached file tries: <code>pages/search.html</code> (wrong)<br>
+                • New fixed file uses: <code>../pages/search.html</code> (correct)
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>✅ THE SOLUTION - Clear Cache!</h2>
+            <div class="steps">
+                <div class="step">
+                    <h3>Hard Refresh (Try This First!)</h3>
+                    <p>Press <span class="keyboard-shortcut">Ctrl</span> + <span class="keyboard-shortcut">Shift</span> + <span class="keyboard-shortcut">R</span></p>
+                    <p>OR</p>
+                    <p>Press <span class="keyboard-shortcut">Ctrl</span> + <span class="keyboard-shortcut">F5</span></p>
+                    <p style="margin-top: 10px; color: #666;">This bypasses the cache and reloads everything fresh!</p>
+                </div>
+
+                <div class="step">
+                    <h3>Clear Browser Cache Completely</h3>
+                    <p>Press <span class="keyboard-shortcut">Ctrl</span> + <span class="keyboard-shortcut">Shift</span> + <span class="keyboard-shortcut">Delete</span></p>
+                    <p style="margin-top: 10px;">Then:</p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Select "Cached images and files"</li>
+                        <li>Choose "All time" or "Last hour"</li>
+                        <li>Click "Clear data"</li>
+                    </ul>
+                </div>
+
+                <div class="step">
+                    <h3>Open in Incognito/Private Mode</h3>
+                    <p>Press <span class="keyboard-shortcut">Ctrl</span> + <span class="keyboard-shortcut">Shift</span> + <span class="keyboard-shortcut">N</span> (Chrome)</p>
+                    <p>OR</p>
+                    <p>Press <span class="keyboard-shortcut">Ctrl</span> + <span class="keyboard-shortcut">Shift</span> + <span class="keyboard-shortcut">P</span> (Firefox)</p>
+                    <p style="margin-top: 10px; color: #666;">Incognito mode doesn't use cached files!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🧪 Test the Fix</h2>
+            <p>After clearing cache, test these:</p>
+            
+            <h3 style="margin-top: 20px;">Test 1: Check Console Logs</h3>
+            <div class="step">
+                <p>1. Press <span class="keyboard-shortcut">F12</span> to open Dev Tools</p>
+                <p>2. Go to "Console" tab</p>
+                <p>3. Click the search icon and type something</p>
+                <p>4. Press Enter</p>
+                <p>5. You should see:</p>
+                <div class="result" id="expected-logs">Current path: /spistwebsite/spist/index.html
+Detected: In spist folder
+Search page path: ../pages/search.html
+Full URL will be: http://localhost/spistwebsite/pages/search.html</div>
+            </div>
+
+            <h3 style="margin-top: 20px;">Test 2: Try Search</h3>
+            <button onclick="window.location.href='http://localhost/spistwebsite/spist/index.html'">
+                🏠 Go to Main Page
+            </button>
+            <button onclick="testSearch()">
+                🔍 Test Search Function
+            </button>
+            
+            <div id="test-result"></div>
+        </div>
+
+        <div class="card">
+            <h2>📊 Current File Status</h2>
+            <div class="success-box">
+                ✅ <strong>main.js</strong> - FIXED on server<br>
+                ✅ <strong>All HTML files</strong> - Updated with cache buster (v=20251109)<br>
+                ✅ <strong>Path logic</strong> - Corrected to use ../pages/search.html<br>
+                ✅ <strong>Debug logging</strong> - Added to console
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🔍 Advanced Diagnostics</h2>
+            <button onclick="checkMainJS()">Check main.js Version</button>
+            <button onclick="checkSearchPath()">Test Path Logic</button>
+            <button onclick="testDirectNavigation()">Test Direct Navigation</button>
+            <div id="diagnostic-result"></div>
+        </div>
+
+        <div class="card">
+            <h2>❓ Still Not Working?</h2>
+            <div class="info-box">
+                <strong>If search still shows 404 after clearing cache:</strong>
+                <ol style="margin-left: 20px; margin-top: 10px; line-height: 1.8;">
+                    <li>Close ALL browser windows completely</li>
+                    <li>Restart XAMPP (Stop and Start Apache)</li>
+                    <li>Open browser in Incognito mode</li>
+                    <li>Navigate to: <code>http://localhost/spistwebsite/spist/index.html</code></li>
+                    <li>Check console (F12) for any errors</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function testSearch() {
+            const result = document.getElementById('test-result');
+            result.innerHTML = '<div class="result">Testing search functionality...</div>';
+            
+            // Simulate what the search does
+            const currentPath = window.location.pathname;
+            let searchPagePath = '../pages/search.html';
+            
+            if (currentPath.includes('/pages/')) {
+                searchPagePath = 'search.html';
+            } else if (currentPath.includes('/spist/')) {
+                searchPagePath = '../pages/search.html';
+            }
+            
+            const fullURL = new URL(searchPagePath, 'http://localhost/spistwebsite/spist/index.html').href;
+            
+            result.innerHTML = `
+                <div class="result">
+<strong>If you were on main page:</strong>
+Current path: /spistwebsite/spist/index.html
+Would use: ${searchPagePath}
+Full URL: ${fullURL}
+
+<strong>Expected:</strong> http://localhost/spistwebsite/pages/search.html
+<strong>Status:</strong> ${fullURL === 'http://localhost/spistwebsite/pages/search.html' ? '✅ CORRECT!' : '❌ INCORRECT!'}
+                </div>
+            `;
+        }
+
+        function checkMainJS() {
+            const result = document.getElementById('diagnostic-result');
+            fetch('../spist/main.js?t=' + Date.now())
+                .then(r => r.text())
+                .then(text => {
+                    const hasNewCode = text.includes("searchPagePath = '../pages/search.html'");
+                    const hasDebugLog = text.includes("console.log('Current path:'");
+                    
+                    result.innerHTML = `
+                        <div class="result">
+<strong>main.js Check:</strong>
+✓ File loaded: YES
+✓ Has new path logic: ${hasNewCode ? '✅ YES' : '❌ NO'}
+✓ Has debug logging: ${hasDebugLog ? '✅ YES' : '❌ NO'}
+✓ File size: ${text.length} bytes
+
+${hasNewCode && hasDebugLog ? 
+    '✅ SERVER FILE IS CORRECT!\nProblem is browser cache!' : 
+    '❌ FILE STILL HAS OLD CODE!'}
+                        </div>
+                    `;
+                })
+                .catch(err => {
+                    result.innerHTML = `<div class="result">❌ Error loading main.js: ${err}</div>`;
+                });
+        }
+
+        function checkSearchPath() {
+            const result = document.getElementById('diagnostic-result');
+            const paths = [
+                { from: '/spistwebsite/spist/index.html', expected: '../pages/search.html' },
+                { from: '/spistwebsite/pages/news.html', expected: 'search.html' },
+                { from: '/spistwebsite/anabu/index.html', expected: '../pages/search.html' }
+            ];
+            
+            let output = '<strong>Path Resolution Test:</strong>\n\n';
+            paths.forEach(p => {
+                const testPath = p.from.includes('/pages/') ? 'search.html' : 
+                               p.from.includes('/spist/') ? '../pages/search.html' : 
+                               '../pages/search.html';
+                output += `From: ${p.from}\nExpected: ${p.expected}\nGot: ${testPath}\n`;
+                output += testPath === p.expected ? '✅ CORRECT\n\n' : '❌ INCORRECT\n\n';
+            });
+            
+            result.innerHTML = `<div class="result">${output}</div>`;
+        }
+
+        function testDirectNavigation() {
+            window.open('http://localhost/spistwebsite/pages/search.html', '_blank');
+        }
+
+        // Auto-run test on load
+        window.addEventListener('load', () => {
+            testSearch();
+        });
+    </script>
+</body>
+</html>

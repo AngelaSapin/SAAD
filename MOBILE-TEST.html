@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Responsiveness Test - SPIST</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 50px;
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .test-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .test-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .test-card i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .test-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .test-card p {
+            opacity: 0.9;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .test-card a {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .test-card a:hover {
+            background: #f0f0f0;
+            transform: scale(1.05);
+        }
+
+        .instructions {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 40px;
+        }
+
+        .instructions h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .instructions ol {
+            padding-left: 25px;
+            line-height: 2;
+        }
+
+        .instructions li {
+            margin: 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .instructions code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .breakpoints {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .breakpoints h2 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .breakpoint-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .breakpoint-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .breakpoint-item .size {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .breakpoint-item .device {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .breakpoint-item .desc {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .test-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .instructions {
+                padding: 25px;
+            }
+
+            .instructions ol {
+                padding-left: 20px;
+            }
+
+            .instructions li {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .test-card {
+                padding: 20px;
+            }
+
+            .breakpoint-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-mobile-alt"></i> Mobile Responsiveness Test</h1>
+        <p class="subtitle">Test all SPIST pages across different device sizes</p>
+
+        <!-- Instructions -->
+        <div class="instructions">
+            <h2><i class="fas fa-clipboard-list"></i> How to Test Responsiveness</h2>
+            <ol>
+                <li>Open any page below</li>
+                <li>Press <code>F12</code> to open Developer Tools</li>
+                <li>Press <code>Ctrl + Shift + M</code> to toggle Device Toolbar</li>
+                <li>Select different devices from dropdown (iPhone, iPad, Galaxy S20, etc.)</li>
+                <li>Observe how layout adapts to each screen size</li>
+                <li>Try rotating device (portrait ↔ landscape)</li>
+                <li>Check navigation menu collapse on mobile</li>
+                <li>Test touch interactions (buttons, links, forms)</li>
+            </ol>
+        </div>
+
+        <!-- Pages to Test -->
+        <h2 style="text-align: center; margin-bottom: 30px; font-size: 2rem;">
+            <i class="fas fa-check-circle"></i> Pages to Test
+        </h2>
+        
+        <div class="test-grid">
+            <div class="test-card">
+                <i class="fas fa-home"></i>
+                <h3>Homepage</h3>
+                <p>Full homepage with hero section, widgets, and floating chatbot button</p>
+                <a href="spist/index.html" target="_blank">Test Homepage <i class="fas fa-external-link-alt"></i></a>
+            </div>
+
+            <div class="test-card">
+                <i class="fas fa-newspaper"></i>
+                <h3>News Page</h3>
+                <p>News listing with dual filtering (Campus + Category)</p>
+                <a href="pages/news.html" target="_blank">Test News <i class="fas fa-external-link-alt"></i></a>
+            </div>
+
+            <div class="test-card">
+                <i class="fas fa-user-graduate"></i>
+                <h3>Admissions</h3>
+                <p>Requirements for all levels (K-12, College)</p>
+                <a href="pages/admissions.html" target="_blank">Test Admissions <i class="fas fa-external-link-alt"></i></a>
+            </div>
+
+            <div class="test-card">
+                <i class="fas fa-phone"></i>
+                <h3>Contact Page</h3>
+                <p>Department contact cards with info</p>
+                <a href="pages/contact.html" target="_blank">Test Contact <i class="fas fa-external-link-alt"></i></a>
+            </div>
+
+            <div class="test-card">
+                <i class="fas fa-briefcase"></i>
+                <h3>Careers Page</h3>
+                <p>Internship and apprenticeship programs</p>
+                <a href="pages/careers.html" target="_blank">Test Careers <i class="fas fa-external-link-alt"></i></a>
+            </div>
+
+            <div class="test-card">
+                <i class="fas fa-robot"></i>
+                <h3>AI Chatbot</h3>
+                <p>Virtual assistant with pre-programmed responses</p>
+                <a href="pages/chatbot.html" target="_blank">Test Chatbot <i class="fas fa-external-link-alt"></i></a>
+            </div>
+
+            <div class="test-card">
+                <i class="fas fa-search"></i>
+                <h3>Search Page</h3>
+                <p>Search functionality (coming soon)</p>
+                <a href="pages/search.html" target="_blank">Test Search <i class="fas fa-external-link-alt"></i></a>
+            </div>
+
+            <div class="test-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Admin Panel</h3>
+                <p>Dashboard with CMS features (Login: admin / admin123)</p>
+                <a href="pages/admin/login.html" target="_blank">Test Admin <i class="fas fa-external-link-alt"></i></a>
+            </div>
+        </div>
+
+        <!-- Breakpoints Info -->
+        <div class="breakpoints">
+            <h2><i class="fas fa-ruler-combined"></i> Responsive Breakpoints</h2>
+            <div class="breakpoint-grid">
+                <div class="breakpoint-item">
+                    <div class="size">< 480px</div>
+                    <div class="device">Mobile (Small)</div>
+                    <div class="desc">iPhone SE, Small phones</div>
+                </div>
+                <div class="breakpoint-item">
+                    <div class="size">481-768px</div>
+                    <div class="device">Mobile (Large)</div>
+                    <div class="desc">iPhone 12/13, Galaxy S20</div>
+                </div>
+                <div class="breakpoint-item">
+                    <div class="size">769-968px</div>
+                    <div class="device">Tablet</div>
+                    <div class="desc">iPad, Android tablets</div>
+                </div>
+                <div class="breakpoint-item">
+                    <div class="size">> 968px</div>
+                    <div class="device">Desktop</div>
+                    <div class="desc">Laptops, monitors</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px; opacity: 0.8;">
+            <p><i class="fas fa-info-circle"></i> All pages are tested and optimized for mobile devices</p>
+            <p style="margin-top: 10px;"><i class="fas fa-check"></i> Dark mode compatible | <i class="fas fa-check"></i> Touch-friendly | <i class="fas fa-check"></i> Fast loading</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Widget Demo - SPIST</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #2e7d32;
+            --color-secondary: #66bb6a;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f5f7fa;
+            --bg-card: #ffffff;
+            --bg-tertiary: #e8ecf1;
+            --text-primary: #1a1f36;
+            --text-secondary: #4a5568;
+            --text-muted: #718096;
+            --border-color: #e2e8f0;
+        }
+
+        body.dark-mode {
+            --bg-primary: #1a1d23;
+            --bg-secondary: #13151a;
+            --bg-tertiary: #252930;
+            --bg-card: #1f2329;
+            --color-primary: #4caf50;
+            --text-primary: #e4e6eb;
+            --text-secondary: #b0b3b8;
+            --text-muted: #8a8d91;
+            --border-color: #3a3d44;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .demo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .demo-header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            padding: 60px 20px;
+            border-radius: 16px;
+        }
+
+        .demo-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .demo-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .feature-card i {
+            font-size: 2rem;
+            color: var(--color-primary);
+            margin-bottom: 12px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .demo-section {
+            background: var(--bg-card);
+            padding: 32px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .demo-section h2 {
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .demo-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .demo-section li {
+            padding: 8px 0;
+            color: var(--text-secondary);
+        }
+
+        .demo-section li i {
+            color: var(--color-primary);
+            margin-right: 8px;
+        }
+
+        .instructions {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 24px;
+            border-radius: 12px;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .instructions h3 {
+            color: #1976d2;
+            margin-bottom: 12px;
+        }
+
+        .instructions ol {
+            color: #424242;
+        }
+
+        .instructions li {
+            margin: 8px 0;
+        }
+
+        .theme-toggle-demo {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--color-primary);
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 9998;
+            transition: transform 0.2s ease;
+        }
+
+        .theme-toggle-demo:hover {
+            transform: scale(1.1);
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .comparison-table th {
+            background: var(--bg-tertiary);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .comparison-table td {
+            color: var(--text-secondary);
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        @media (max-width: 768px) {
+            .demo-header h1 {
+                font-size: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle-demo" id="themeToggle" aria-label="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <div class="demo-container">
+        <!-- Header -->
+        <div class="demo-header">
+            <h1>🤖 Chatbot Widget Demo</h1>
+            <p>Facebook Messenger Style - Version 2.0</p>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-comment-dots"></i>
+                <h3>Inline Chat</h3>
+                <p>Chat without leaving the page. Stay on any page while getting help.</p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fas fa-bolt"></i>
+                <h3>Quick Questions</h3>
+                <p>6 pre-made question buttons for instant answers to common queries.</p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fas fa-history"></i>
+                <h3>Persistent History</h3>
+                <p>Your conversation is saved and continues where you left off.</p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fas fa-keyboard"></i>
+                <h3>Keyboard Shortcut</h3>
+                <p>Press Ctrl+K (or Cmd+K) anytime to toggle the chatbot.</p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>Fully Responsive</h3>
+                <p>Optimized for mobile, tablet, and desktop devices.</p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fas fa-moon"></i>
+                <h3>Dark Mode</h3>
+                <p>Seamlessly adapts to light and dark themes.</p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fas fa-brain"></i>
+                <h3>10 Knowledge Topics</h3>
+                <p>Programs, Admissions, Campus, Tuition, Contact, Scholarships, Facilities, Events, Careers, About</p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fas fa-scroll"></i>
+                <h3>Auto-Scroll</h3>
+                <p>Messages automatically scroll to the latest response.</p>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="demo-section instructions">
+            <h3>👋 How to Use the Widget</h3>
+            <ol>
+                <li><strong>Look for the robot icon</strong> in the bottom-right corner</li>
+                <li><strong>Click to open</strong> the chat window</li>
+                <li><strong>Use quick questions</strong> or type your own message</li>
+                <li><strong>Keep browsing</strong> - the widget stays with you!</li>
+                <li><strong>Close</strong> by clicking the X or outside the window</li>
+                <li><strong>Keyboard shortcut:</strong> Press Ctrl+K or Cmd+K to toggle</li>
+            </ol>
+        </div>
+
+        <!-- What's Fixed -->
+        <div class="demo-section">
+            <h2>✅ Issues Fixed</h2>
+            <ul>
+                <li><i class="fas fa-check-circle"></i> Chatbot page now responds correctly</li>
+                <li><i class="fas fa-check-circle"></i> Quick Questions are now clickable</li>
+                <li><i class="fas fa-check-circle"></i> Character counter updates properly</li>
+                <li><i class="fas fa-check-circle"></i> Form submission works smoothly</li>
+                <li><i class="fas fa-check-circle"></i> No more page redirects needed</li>
+                <li><i class="fas fa-check-circle"></i> Element ID mismatches resolved</li>
+            </ul>
+        </div>
+
+        <!-- What's New -->
+        <div class="demo-section">
+            <h2>🎉 New Features</h2>
+            <ul>
+                <li><i class="fas fa-star"></i> Facebook Messenger-style floating widget</li>
+                <li><i class="fas fa-star"></i> Chat inline while scrolling other pages</li>
+                <li><i class="fas fa-star"></i> Typing indicator with animated dots</li>
+                <li><i class="fas fa-star"></i> Expandable/collapsible chat window</li>
+                <li><i class="fas fa-star"></i> Clear chat functionality</li>
+                <li><i class="fas fa-star"></i> Click outside to close</li>
+                <li><i class="fas fa-star"></i> Enhanced knowledge base (10 topics, 70+ keywords)</li>
+                <li><i class="fas fa-star"></i> Better greeting and farewell responses</li>
+            </ul>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="demo-section">
+            <h2>📊 Old vs New Comparison</h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Old FAB</th>
+                        <th>New Widget</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Chat Inline</td>
+                        <td><span class="status-badge status-danger">❌ Redirects</span></td>
+                        <td><span class="status-badge status-success">✅ Inline</span></td>
+                    </tr>
+                    <tr>
+                        <td>Scroll While Chatting</td>
+                        <td><span class="status-badge status-danger">❌ No</span></td>
+                        <td><span class="status-badge status-success">✅ Yes</span></td>
+                    </tr>
+                    <tr>
+                        <td>Quick Questions</td>
+                        <td><span class="status-badge status-danger">❌ No</span></td>
+                        <td><span class="status-badge status-success">✅ 6 Buttons</span></td>
+                    </tr>
+                    <tr>
+                        <td>Typing Indicator</td>
+                        <td><span class="status-badge status-danger">❌ No</span></td>
+                        <td><span class="status-badge status-success">✅ Yes</span></td>
+                    </tr>
+                    <tr>
+                        <td>Chat History</td>
+                        <td><span class="status-badge status-danger">❌ No</span></td>
+                        <td><span class="status-badge status-success">✅ Persistent</span></td>
+                    </tr>
+                    <tr>
+                        <td>Keyboard Shortcut</td>
+                        <td><span class="status-badge status-danger">❌ No</span></td>
+                        <td><span class="status-badge status-success">✅ Ctrl+K</span></td>
+                    </tr>
+                    <tr>
+                        <td>Knowledge Topics</td>
+                        <td><span class="status-badge status-danger">6 topics</span></td>
+                        <td><span class="status-badge status-success">10 topics</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Testing -->
+        <div class="demo-section">
+            <h2>🧪 Try These Tests</h2>
+            <ul>
+                <li><i class="fas fa-vial"></i> Type "hi" - See greeting response</li>
+                <li><i class="fas fa-vial"></i> Type "programs" - See academic programs</li>
+                <li><i class="fas fa-vial"></i> Type "admission" - See requirements</li>
+                <li><i class="fas fa-vial"></i> Type "campus" - See locations</li>
+                <li><i class="fas fa-vial"></i> Type "tuition" - See fees info</li>
+                <li><i class="fas fa-vial"></i> Type "contact" - See contact details</li>
+                <li><i class="fas fa-vial"></i> Type "scholarship" - See financial aid</li>
+                <li><i class="fas fa-vial"></i> Click quick question buttons</li>
+                <li><i class="fas fa-vial"></i> Press Ctrl+K to toggle widget</li>
+                <li><i class="fas fa-vial"></i> Toggle dark mode (top-right button)</li>
+                <li><i class="fas fa-vial"></i> Scroll page while chat is open</li>
+                <li><i class="fas fa-vial"></i> Reload page - history persists</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Include the actual widget -->
+    <link rel="stylesheet" href="spist/chatbot-widget.css?v=20260122">
+    <script src="spist/chatbot-widget.js?v=20260122"></script>
+
+    <!-- Theme Toggle Script -->
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        // Check for saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeIcon.className = 'fas fa-sun';
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.className = 'fas fa-sun';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.className = 'fas fa-moon';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+    </script>
+</body>
+</html>

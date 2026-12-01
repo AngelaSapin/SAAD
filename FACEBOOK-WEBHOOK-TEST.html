@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook Webhook Test - SPIST</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1c6e1f 0%, #2d5016 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .card h2 {
+            color: #1c6e1f;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .card h2 i {
+            background: #e8f5e9;
+            padding: 0.5rem;
+            border-radius: 8px;
+        }
+        
+        .status-box {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+        
+        .status-box.success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status-box.error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .status-box.warning {
+            background: #fff3cd;
+            border: 1px solid #ffeeba;
+        }
+        
+        .status-box.info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+        }
+        
+        .test-section {
+            margin-top: 1.5rem;
+        }
+        
+        .test-section h3 {
+            margin-bottom: 1rem;
+            color: #444;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        input, textarea {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #1c6e1f;
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        button {
+            padding: 0.75rem 1.5rem;
+            background: #1c6e1f;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        button:hover {
+            background: #155a17;
+            transform: translateY(-2px);
+        }
+        
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .response-box {
+            background: #f5f5f5;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .checklist {
+            list-style: none;
+        }
+        
+        .checklist li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+        
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+        
+        .checklist .icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .checklist .icon.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .checklist .icon.done {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        code {
+            background: #e9ecef;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        
+        .credentials-box {
+            background: #fff8e1;
+            border: 1px solid #ffecb3;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .credentials-box strong {
+            color: #ff6f00;
+        }
+        
+        .copy-btn {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.8rem;
+            background: #6c757d;
+        }
+        
+        .copy-btn:hover {
+            background: #5a6268;
+        }
+        
+        .step-number {
+            background: #1c6e1f;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .url-display {
+            background: #e9ecef;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fab fa-facebook-messenger"></i> Facebook Webhook Setup & Test</h1>
+        
+        <!-- Status Card -->
+        <div class="card">
+            <h2><i class="fas fa-signal"></i> Webhook Status</h2>
+            <div class="status-box info" id="webhookStatus">
+                <i class="fas fa-spinner fa-spin"></i>
+                <span>Checking webhook status...</span>
+            </div>
+            
+            <div class="url-display">
+                <span id="webhookUrl">Loading...</span>
+                <button class="copy-btn" onclick="copyToClipboard(document.getElementById('webhookUrl').textContent)">
+                    <i class="fas fa-copy"></i> Copy
+                </button>
+            </div>
+        </div>
+        
+        <!-- Credentials Card -->
+        <div class="card">
+            <h2><i class="fas fa-key"></i> Your Credentials</h2>
+            <div class="credentials-box">
+                <p><strong>⚠️ Keep these credentials secret!</strong></p>
+            </div>
+            
+            <table style="width: 100%; border-collapse: collapse;">
+                <tr>
+                    <td style="padding: 0.5rem; border-bottom: 1px solid #eee;"><strong>App ID:</strong></td>
+                    <td style="padding: 0.5rem; border-bottom: 1px solid #eee;">
+                        <code>4277052235897184</code>
+                        <button class="copy-btn" onclick="copyToClipboard('4277052235897184')" style="display: inline; margin-left: 0.5rem;">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.5rem; border-bottom: 1px solid #eee;"><strong>Verify Token:</strong></td>
+                    <td style="padding: 0.5rem; border-bottom: 1px solid #eee;">
+                        <code>SPIST_VERIFY_TOKEN_2026</code>
+                        <button class="copy-btn" onclick="copyToClipboard('SPIST_VERIFY_TOKEN_2026')" style="display: inline; margin-left: 0.5rem;">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- Setup Checklist -->
+        <div class="card">
+            <h2><i class="fas fa-tasks"></i> Setup Checklist</h2>
+            <ul class="checklist">
+                <li>
+                    <span class="step-number">1</span>
+                    <div>
+                        <strong>Go to Facebook Developer Portal</strong><br>
+                        <a href="https://developers.facebook.com/apps/4277052235897184/messenger/settings/" target="_blank" style="color: #1c6e1f;">
+                            Open App Dashboard →
+                        </a>
+                    </div>
+                </li>
+                <li>
+                    <span class="step-number">2</span>
+                    <div>
+                        <strong>Configure Webhooks</strong><br>
+                        In Messenger > Settings, click "Add Callback URL"
+                    </div>
+                </li>
+                <li>
+                    <span class="step-number">3</span>
+                    <div>
+                        <strong>Enter Callback URL</strong><br>
+                        <code id="callbackUrlDisplay">https://spist.online/api/facebook-webhook.php</code>
+                    </div>
+                </li>
+                <li>
+                    <span class="step-number">4</span>
+                    <div>
+                        <strong>Enter Verify Token</strong><br>
+                        <code>SPIST_VERIFY_TOKEN_2026</code>
+                    </div>
+                </li>
+                <li>
+                    <span class="step-number">5</span>
+                    <div>
+                        <strong>Subscribe to Events</strong><br>
+                        Select: <code>messages</code>, <code>messaging_postbacks</code>
+                    </div>
+                </li>
+                <li>
+                    <span class="step-number">6</span>
+                    <div>
+                        <strong>Generate Page Access Token</strong><br>
+                        In "Access Tokens" section, add your Facebook Page and generate a token
+                    </div>
+                </li>
+                <li>
+                    <span class="step-number">7</span>
+                    <div>
+                        <strong>Update Configuration</strong><br>
+                        Add the Page Access Token to <code>data/facebook-config.php</code>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- Test Section -->
+        <div class="card">
+            <h2><i class="fas fa-flask"></i> Test Webhook</h2>
+            
+            <div class="test-section">
+                <h3>1. Test Verification (GET Request)</h3>
+                <p style="margin-bottom: 1rem; color: #666;">This simulates Facebook's webhook verification request.</p>
+                <button onclick="testVerification()" id="verifyBtn">
+                    <i class="fas fa-check-circle"></i> Test Verification
+                </button>
+                <div class="response-box" id="verifyResponse" style="display: none;"></div>
+            </div>
+            
+            <div class="test-section">
+                <h3>2. Test Message Handling (POST Request)</h3>
+                <p style="margin-bottom: 1rem; color: #666;">This simulates a user sending a message via Messenger.</p>
+                <div class="input-group">
+                    <input type="text" id="testMessage" placeholder="Enter a test message (e.g., 'What programs do you offer?')">
+                    <button onclick="testMessage()" id="messageBtn">
+                        <i class="fas fa-paper-plane"></i> Send
+                    </button>
+                </div>
+                <div class="response-box" id="messageResponse" style="display: none;"></div>
+            </div>
+            
+            <div class="test-section">
+                <h3>3. View Webhook Logs</h3>
+                <button onclick="viewLogs()" id="logsBtn">
+                    <i class="fas fa-file-alt"></i> View Logs
+                </button>
+                <div class="response-box" id="logsResponse" style="display: none;"></div>
+            </div>
+        </div>
+        
+        <!-- Help Card -->
+        <div class="card">
+            <h2><i class="fas fa-question-circle"></i> Troubleshooting</h2>
+            <ul class="checklist">
+                <li>
+                    <span class="icon pending"><i class="fas fa-exclamation"></i></span>
+                    <div>
+                        <strong>Webhook verification fails?</strong><br>
+                        Make sure the Verify Token matches exactly: <code>SPIST_VERIFY_TOKEN_2026</code>
+                    </div>
+                </li>
+                <li>
+                    <span class="icon pending"><i class="fas fa-exclamation"></i></span>
+                    <div>
+                        <strong>Messages not sending?</strong><br>
+                        Ensure you've added a valid Page Access Token in <code>facebook-config.php</code>
+                    </div>
+                </li>
+                <li>
+                    <span class="icon pending"><i class="fas fa-exclamation"></i></span>
+                    <div>
+                        <strong>SSL Certificate error?</strong><br>
+                        Facebook requires HTTPS. Make sure your site has a valid SSL certificate.
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        // Set webhook URL based on current domain
+        const webhookUrl = window.location.origin + '/api/facebook-webhook.php';
+        document.getElementById('webhookUrl').textContent = webhookUrl;
+        document.getElementById('callbackUrlDisplay').textContent = webhookUrl;
+        
+        // Check webhook status on load
+        checkWebhookStatus();
+        
+        async function checkWebhookStatus() {
+            const statusBox = document.getElementById('webhookStatus');
+            try {
+                const response = await fetch('../api/facebook-webhook.php?hub.mode=subscribe&hub.verify_token=SPIST_VERIFY_TOKEN_2026&hub.challenge=test_challenge');
+                const text = await response.text();
+                
+                if (response.ok && text === 'test_challenge') {
+                    statusBox.className = 'status-box success';
+                    statusBox.innerHTML = '<i class="fas fa-check-circle"></i> <span>Webhook is online and responding correctly!</span>';
+                } else {
+                    statusBox.className = 'status-box warning';
+                    statusBox.innerHTML = '<i class="fas fa-exclamation-triangle"></i> <span>Webhook responded but verification may have issues</span>';
+                }
+            } catch (error) {
+                statusBox.className = 'status-box error';
+                statusBox.innerHTML = '<i class="fas fa-times-circle"></i> <span>Could not connect to webhook: ' + error.message + '</span>';
+            }
+        }
+        
+        async function testVerification() {
+            const btn = document.getElementById('verifyBtn');
+            const responseBox = document.getElementById('verifyResponse');
+            
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Testing...';
+            responseBox.style.display = 'block';
+            responseBox.textContent = 'Sending verification request...';
+            
+            try {
+                const url = '../api/facebook-webhook.php?hub.mode=subscribe&hub.verify_token=SPIST_VERIFY_TOKEN_2026&hub.challenge=TEST_CHALLENGE_12345';
+                const response = await fetch(url);
+                const text = await response.text();
+                
+                if (response.ok && text === 'TEST_CHALLENGE_12345') {
+                    responseBox.textContent = '✅ SUCCESS!\n\nStatus: ' + response.status + '\nResponse: ' + text + '\n\nThe webhook correctly returned the challenge token.';
+                } else {
+                    responseBox.textContent = '❌ FAILED\n\nStatus: ' + response.status + '\nResponse: ' + text;
+                }
+            } catch (error) {
+                responseBox.textContent = '❌ ERROR\n\n' + error.message;
+            }
+            
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-check-circle"></i> Test Verification';
+        }
+        
+        async function testMessage() {
+            const btn = document.getElementById('messageBtn');
+            const responseBox = document.getElementById('messageResponse');
+            const message = document.getElementById('testMessage').value || 'What programs do you offer?';
+            
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            responseBox.style.display = 'block';
+            responseBox.textContent = 'Sending test message...';
+            
+            // Simulate Facebook webhook payload
+            const payload = {
+                object: 'page',
+                entry: [{
+                    id: 'TEST_PAGE_ID',
+                    time: Date.now(),
+                    messaging: [{
+                        sender: { id: 'TEST_USER_123' },
+                        recipient: { id: 'TEST_PAGE_ID' },
+                        timestamp: Date.now(),
+                        message: {
+                            mid: 'TEST_MESSAGE_ID',
+                            text: message
+                        }
+                    }]
+                }]
+            };
+            
+            try {
+                const response = await fetch('../api/facebook-webhook.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+                const text = await response.text();
+                
+                responseBox.textContent = 'Status: ' + response.status + '\nResponse: ' + text + '\n\nNote: The actual response was sent to Facebook (which would fail in this test since TEST_USER_123 is not real).\n\nCheck the webhook logs to see the generated response.';
+            } catch (error) {
+                responseBox.textContent = '❌ ERROR\n\n' + error.message;
+            }
+            
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send';
+        }
+        
+        async function viewLogs() {
+            const btn = document.getElementById('logsBtn');
+            const responseBox = document.getElementById('logsResponse');
+            
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+            responseBox.style.display = 'block';
+            
+            try {
+                const response = await fetch('../data/facebook-webhook-log.txt');
+                if (response.ok) {
+                    const text = await response.text();
+                    responseBox.textContent = text || '(No logs yet)';
+                } else {
+                    responseBox.textContent = '(No logs file found - it will be created when the webhook receives its first request)';
+                }
+            } catch (error) {
+                responseBox.textContent = 'Could not load logs: ' + error.message;
+            }
+            
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-file-alt"></i> View Logs';
+        }
+        
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Copied to clipboard!');
+            }).catch(err => {
+                // Fallback for older browsers
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                alert('Copied to clipboard!');
+            });
+        }
+    </script>
+</body>
+</html>
