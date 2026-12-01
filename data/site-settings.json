@@ -1,0 +1,38 @@
+{
+    "general": {
+        "siteName": "SPIST",
+        "siteTagline": "Southern Philippines Institute of Science and Technology",
+        "siteDescription": "Home of the Spistians - Quality education for over 26 years",
+        "contactEmail": "info@spist.edu.ph",
+        "contactPhone": "(046) 123-4567",
+        "address": "Imus, Cavite, Philippines"
+    },
+    "social": {
+        "facebook": "https:\/\/facebook.com\/spist",
+        "twitter": "",
+        "instagram": "",
+        "youtube": "",
+        "linkedin": ""
+    },
+    "seo": {
+        "metaTitle": "SPIST - Southern Philippines Institute of Science and Technology",
+        "metaDescription": "Quality education institution in Cavite offering K-12 and college programs.",
+        "metaKeywords": "SPIST, school, Cavite, education, K-12, college"
+    },
+    "appearance": {
+        "primaryColor": "#1c6e1f",
+        "secondaryColor": "#2d5016",
+        "accentColor": "#4CAF50",
+        "enableDarkMode": true,
+        "showAnnouncements": true
+    },
+    "features": {
+        "enableChatbot": true,
+        "enableNewsletter": false,
+        "enableCalendar": true,
+        "maintenanceMode": false,
+        "maintenanceMessage": "We are currently performing maintenance. Please check back soon."
+    },
+    "lastUpdated": "2026-02-02 14:06:05",
+    "updatedBy": "Admin User"
+}

@@ -1,0 +1,195 @@
+{
+    "responses": [
+        {
+            "id": 1,
+            "category": "programs",
+            "keywords": [
+                "program",
+                "course",
+                "degree",
+                "offer",
+                "study",
+                "major",
+                "bachelor",
+                "diploma",
+                "k-12",
+                "college",
+                "senior high",
+                "elementary"
+            ],
+            "title": "Academic Programs",
+            "response": "\ud83c\udf93 **SPIST Academic Programs:**\n\n**K-12 Education:**\n\u2022 Kindergarten\n\u2022 Elementary (Grades 1-6)\n\u2022 Junior High School (Grades 7-10)\n\u2022 Senior High School (Grades 11-12)\n\n**College Programs:**\n\u2022 BS Information Technology\n\u2022 BS Business Administration\n\u2022 BS Hospitality Management\n\u2022 Bachelor of Education\n\nNeed more details about a specific program?",
+            "active": true,
+            "priority": 10
+        },
+        {
+            "id": 2,
+            "category": "admission",
+            "keywords": [
+                "admission",
+                "enroll",
+                "apply",
+                "application",
+                "requirements",
+                "register",
+                "registration",
+                "how to apply",
+                "entrance"
+            ],
+            "title": "Admission Information",
+            "response": "\ud83d\udcdd **Admission Requirements:**\n\n**For K-12:**\n\u2022 Birth Certificate (PSA)\n\u2022 Report Card (Form 138)\n\u2022 Good Moral Certificate\n\u2022 2x2 ID Photos\n\n**For College:**\n\u2022 High School Diploma\/Grade 12 Certificate\n\u2022 Transcript of Records\n\u2022 Birth Certificate (PSA)\n\u2022 2x2 ID Photos\n\n**Steps:**\n1. Visit the Admissions Office\n2. Submit requirements\n3. Take entrance exam\n4. Pay enrollment fees\n\nVisit our Admissions page for more details!",
+            "active": true,
+            "priority": 10
+        },
+        {
+            "id": 3,
+            "category": "campus",
+            "keywords": [
+                "campus",
+                "location",
+                "address",
+                "where",
+                "branch",
+                "anabu",
+                "carsadang",
+                "carsadangbago"
+            ],
+            "title": "Campus Locations",
+            "response": "\ud83d\udccd **SPIST Campus Locations:**\n\n**Anabu Campus (Main)**\n\ud83d\udccd Anabu, Imus, Cavite\n\ud83d\udcde (046) 123-4567\n\n**Carsadang Bago Campus**\n\ud83d\udccd Carsadang Bago, Imus, Cavite\n\ud83d\udcde (046) 765-4321\n\nBoth campuses are equipped with modern facilities to provide quality education.",
+            "active": true,
+            "priority": 9
+        },
+        {
+            "id": 4,
+            "category": "tuition",
+            "keywords": [
+                "tuition",
+                "fee",
+                "fees",
+                "cost",
+                "payment",
+                "price",
+                "how much",
+                "expensive",
+                "afford",
+                "installment"
+            ],
+            "title": "Tuition & Fees",
+            "response": "\ud83d\udcb0 **Tuition Information:**\n\nTuition fees vary by program and level. SPIST offers:\n\n\u2022 **Flexible payment plans**\n\u2022 **Installment options**\n\u2022 **Scholarship programs**\n\u2022 **Financial assistance**\n\nFor exact tuition rates, please visit the Accounting Office or contact us:\n\ud83d\udcde (046) 123-4567\n\ud83d\udce7 accounting@spist.edu.ph",
+            "active": true,
+            "priority": 8
+        },
+        {
+            "id": 5,
+            "category": "scholarship",
+            "keywords": [
+                "scholarship",
+                "discount",
+                "financial aid",
+                "assistance",
+                "free",
+                "grant",
+                "honor",
+                "academic excellence"
+            ],
+            "title": "Scholarships",
+            "response": "\ud83c\udfc6 **Scholarship Programs:**\n\n\u2022 **Academic Excellence** - For honor students\n\u2022 **SPIST Family Discount** - For siblings\n\u2022 **Government Scholarships** - TES, CHED grants\n\u2022 **Athletic Scholarship** - For varsity athletes\n\u2022 **Need-based Assistance** - Financial aid\n\nInquire at the Scholarship Office for eligibility and requirements.",
+            "active": true,
+            "priority": 7
+        },
+        {
+            "id": 6,
+            "category": "contact",
+            "keywords": [
+                "contact",
+                "phone",
+                "email",
+                "call",
+                "reach",
+                "hotline",
+                "number",
+                "registrar"
+            ],
+            "title": "Contact Information",
+            "response": "\ud83d\udcde **Contact Us:**\n\n**Main Office:**\n\ud83d\udcde (046) 123-4567\n\ud83d\udce7 info@spist.edu.ph\n\n**Registrar:**\n\ud83d\udce7 registrar@spist.edu.ph\n\n**Admissions:**\n\ud83d\udce7 admissions@spist.edu.ph\n\n**Office Hours:**\n\ud83d\udd50 Mon-Fri: 8:00 AM - 5:00 PM\n\ud83d\udd50 Sat: 8:00 AM - 12:00 PM",
+            "active": true,
+            "priority": 8
+        },
+        {
+            "id": 7,
+            "category": "schedule",
+            "keywords": [
+                "schedule",
+                "class",
+                "time",
+                "calendar",
+                "when",
+                "start",
+                "semester",
+                "school year"
+            ],
+            "title": "Academic Schedule",
+            "response": "\ud83d\udcc5 **Academic Calendar:**\n\n**First Semester:** August - December\n**Second Semester:** January - May\n**Summer:** June - July\n\n**Class Hours:**\n\ud83d\udd50 Morning: 7:00 AM - 12:00 PM\n\ud83d\udd50 Afternoon: 1:00 PM - 5:00 PM\n\nCheck our Events Calendar for important dates!",
+            "active": true,
+            "priority": 6
+        },
+        {
+            "id": 8,
+            "category": "greeting",
+            "keywords": [
+                "hello",
+                "hi",
+                "hey",
+                "good morning",
+                "good afternoon",
+                "good evening",
+                "greetings"
+            ],
+            "title": "Greeting",
+            "response": "\ud83d\udc4b Hello! Welcome to SPIST!\n\nI'm your virtual assistant. I can help you with:\n\u2022 \ud83d\udcda Academic Programs\n\u2022 \ud83d\udcdd Admission Information\n\u2022 \ud83d\udccd Campus Locations\n\u2022 \ud83d\udcb0 Tuition & Fees\n\u2022 \ud83c\udfc6 Scholarships\n\u2022 \ud83d\udcde Contact Information\n\nHow can I assist you today?",
+            "active": true,
+            "priority": 5
+        },
+        {
+            "id": 9,
+            "category": "thanks",
+            "keywords": [
+                "thank",
+                "thanks",
+                "thank you",
+                "appreciate",
+                "helpful"
+            ],
+            "title": "Thanks Response",
+            "response": "\ud83d\ude0a You're welcome!\n\nIs there anything else I can help you with?\n\nFeel free to ask about:\n\u2022 Programs & Courses\n\u2022 Admission Process\n\u2022 Campus Information\n\u2022 Scholarships",
+            "active": true,
+            "priority": 5
+        },
+        {
+            "id": 10,
+            "category": "default",
+            "keywords": [],
+            "title": "Default Response",
+            "response": "I'm not sure I understand. Could you please rephrase your question?\n\nI can help you with:\n\u2022 \ud83d\udcda Academic Programs\n\u2022 \ud83d\udcdd Admissions\n\u2022 \ud83d\udccd Campus Information\n\u2022 \ud83d\udcb0 Tuition & Fees\n\u2022 \ud83c\udfc6 Scholarships\n\u2022 \ud83d\udcde Contact Details\n\nOr type 'help' to see all topics!",
+            "active": true,
+            "priority": 1
+        },
+        {
+            "id": 11,
+            "category": "test",
+            "keywords": [
+                "test"
+            ],
+            "title": "test",
+            "response": "FUCKING NIG",
+            "active": true,
+            "priority": 1
+        }
+    ],
+    "settings": {
+        "welcomeMessage": "\ud83d\udc4b Hello! Welcome to SPIST!\n\nI'm your virtual assistant. How can I help you today?",
+        "offlineMessage": "Our chatbot is currently offline. Please contact us directly at info@spist.edu.ph",
+        "typingDelay": 1000,
+        "showQuickReplies": true
+    }
+}

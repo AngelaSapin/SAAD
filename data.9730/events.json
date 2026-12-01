@@ -1,0 +1,108 @@
+{
+    "events": [
+        {
+            "id": 1,
+            "title": "New Year's Day",
+            "date": "2025-01-01",
+            "type": "holiday",
+            "description": "National Holiday - New Year's Day",
+            "location": ""
+        },
+        {
+            "id": 2,
+            "title": "First Day of Classes",
+            "date": "2025-01-05",
+            "type": "academic",
+            "description": "Classes resume for the new semester",
+            "location": "All Campuses"
+        },
+        {
+            "id": 3,
+            "title": "Orientation Day",
+            "date": "2025-01-06",
+            "type": "school",
+            "description": "Orientation for new students",
+            "location": "Main Auditorium"
+        },
+        {
+            "id": 4,
+            "title": "Chinese New Year",
+            "date": "2025-01-29",
+            "type": "holiday",
+            "description": "National Holiday - Chinese New Year",
+            "location": ""
+        },
+        {
+            "id": 5,
+            "title": "EDSA People Power Anniversary",
+            "date": "2025-02-25",
+            "type": "holiday",
+            "description": "National Holiday - EDSA People Power Anniversary",
+            "location": ""
+        },
+        {
+            "id": 6,
+            "title": "Midterm Examinations",
+            "date": "2025-03-10",
+            "type": "academic",
+            "description": "Midterm examination week begins",
+            "location": "All Campuses"
+        },
+        {
+            "id": 7,
+            "title": "Araw ng Kagitingan",
+            "date": "2025-04-09",
+            "type": "holiday",
+            "description": "National Holiday - Day of Valor",
+            "location": ""
+        },
+        {
+            "id": 8,
+            "title": "Maundy Thursday",
+            "date": "2025-04-17",
+            "type": "holiday",
+            "description": "Holy Week",
+            "location": ""
+        },
+        {
+            "id": 9,
+            "title": "Good Friday",
+            "date": "2025-04-18",
+            "type": "holiday",
+            "description": "Holy Week",
+            "location": ""
+        },
+        {
+            "id": 10,
+            "title": "Labor Day",
+            "date": "2025-05-01",
+            "type": "holiday",
+            "description": "National Holiday - Labor Day",
+            "location": ""
+        },
+        {
+            "id": 11,
+            "title": "Final Examinations",
+            "date": "2025-05-12",
+            "type": "academic",
+            "description": "Final examination week begins",
+            "location": "All Campuses"
+        },
+        {
+            "id": 12,
+            "title": "End of School Year",
+            "date": "2025-05-30",
+            "type": "academic",
+            "description": "Last day of classes for SY 2024-2025",
+            "location": "All Campuses"
+        },
+        {
+            "title": "Cat",
+            "date": "2025-10-31",
+            "type": "holiday",
+            "location": "SPIST CAMPUS",
+            "description": "Cat",
+            "id": 13
+        }
+    ]
+}

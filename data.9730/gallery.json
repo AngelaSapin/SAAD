@@ -1,0 +1,318 @@
+{
+    "albums": [
+        {
+            "id": 1,
+            "name": "Anabu Campus Facilities",
+            "description": "State-of-the-art facilities at SPIST Anabu Campus",
+            "coverImage": "..\/pictures\/anabupic.jpg",
+            "campus": "anabu",
+            "createdAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 2,
+            "name": "Carsadang Bago Campus Facilities",
+            "description": "Modern facilities at SPIST Carsadang Bago Campus",
+            "coverImage": "..\/pictures\/room2.jpg",
+            "campus": "carsadangbago",
+            "createdAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 3,
+            "name": "Campus Life",
+            "description": "Daily life at SPIST campuses",
+            "coverImage": "",
+            "campus": "both",
+            "createdAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 4,
+            "name": "Events & Activities",
+            "description": "School events, programs, and activities",
+            "coverImage": "",
+            "campus": "both",
+            "createdAt": "2024-01-15T10:00:00.000Z"
+        }
+    ],
+    "images": [
+        {
+            "id": 1,
+            "albumId": 1,
+            "url": "..\/pictures\/anabupic.jpg",
+            "title": "Anabu Campus Building",
+            "description": "Our main campus with modern facilities and learning spaces",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 2,
+            "albumId": 1,
+            "url": "..\/pictures\/accountinganabu.jpg",
+            "title": "Accounting Office",
+            "description": "Financial services and accounting department",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 3,
+            "albumId": 1,
+            "url": "..\/pictures\/canteenanabu.jpg",
+            "title": "Campus Canteen",
+            "description": "Food court and dining area for students and staff",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 4,
+            "albumId": 1,
+            "url": "..\/pictures\/dgroom1anabu.jpg",
+            "title": "DG Room 1",
+            "description": "Specialized classroom for DG programs",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 5,
+            "albumId": 1,
+            "url": "..\/pictures\/dgroom2anabu.jpg",
+            "title": "DG Room 2",
+            "description": "Additional DG program classroom",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 6,
+            "albumId": 1,
+            "url": "..\/pictures\/collegeroomanabu.jpg",
+            "title": "College Room",
+            "description": "Standard college classroom for undergraduate programs",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 7,
+            "albumId": 1,
+            "url": "..\/pictures\/computerlabanabu.jpg",
+            "title": "Computer Laboratory",
+            "description": "Modern computer lab for IT and technology courses",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 8,
+            "albumId": 1,
+            "url": "..\/pictures\/fittinganabu.jpg",
+            "title": "Fitting Room",
+            "description": "Fitting room facilities",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 9,
+            "albumId": 1,
+            "url": "..\/pictures\/hrmanabu.jpg",
+            "title": "HRM Office",
+            "description": "Human Resource Management department",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 10,
+            "albumId": 1,
+            "url": "..\/pictures\/itlabanabu.jpg",
+            "title": "IT Laboratory",
+            "description": "Information Technology lab with modern equipment",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 11,
+            "albumId": 1,
+            "url": "..\/pictures\/itstaffroomanabu.jpg",
+            "title": "IT Staff Room",
+            "description": "IT department staff workspace",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 12,
+            "albumId": 1,
+            "url": "..\/pictures\/itstockroomanabu.jpg",
+            "title": "IT Stock Room",
+            "description": "IT equipment storage",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 13,
+            "albumId": 1,
+            "url": "..\/pictures\/nhrvclabanabu.jpg",
+            "title": "NHRVC Laboratory",
+            "description": "NHRVC specialized laboratory",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 14,
+            "albumId": 1,
+            "url": "..\/pictures\/library.jpg",
+            "title": "Campus Library",
+            "description": "Well-stocked library with study spaces",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 15,
+            "albumId": 1,
+            "url": "..\/pictures\/biology.jpg",
+            "title": "Biology Laboratory",
+            "description": "Science lab for biology experiments",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 16,
+            "albumId": 1,
+            "url": "..\/pictures\/chemistry.jpg",
+            "title": "Chemistry Laboratory",
+            "description": "Science lab for chemistry experiments",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 17,
+            "albumId": 1,
+            "url": "..\/pictures\/physics.jpg",
+            "title": "Physics Laboratory",
+            "description": "Science lab for physics experiments",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 18,
+            "albumId": 1,
+            "url": "..\/pictures\/admin.jpg",
+            "title": "Administration Office",
+            "description": "Main administrative office",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 19,
+            "albumId": 1,
+            "url": "..\/pictures\/registrar.jpg",
+            "title": "Registrar's Office",
+            "description": "Student records and registration",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 20,
+            "albumId": 1,
+            "url": "..\/pictures\/principalroom.jpg",
+            "title": "Principal's Office",
+            "description": "School principal's office",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 21,
+            "albumId": 1,
+            "url": "..\/pictures\/clinic.jpg",
+            "title": "School Clinic",
+            "description": "Health and medical services",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 22,
+            "albumId": 2,
+            "url": "..\/pictures\/room2.jpg",
+            "title": "Campus View",
+            "description": "Clean and organized corridors",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 23,
+            "albumId": 2,
+            "url": "..\/pictures\/room4.jpg",
+            "title": "Campus View 2",
+            "description": "Another perspective of campus corridors",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 24,
+            "albumId": 2,
+            "url": "..\/pictures\/hallway.jpg",
+            "title": "Main Hallway",
+            "description": "Spacious and well-lit corridors",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 25,
+            "albumId": 2,
+            "url": "..\/pictures\/room3.jpg",
+            "title": "Main Hallway 2",
+            "description": "Modern hallway design",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 26,
+            "albumId": 2,
+            "url": "..\/pictures\/room1.jpg",
+            "title": "Main Hallway 3",
+            "description": "Additional hallway view",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 27,
+            "albumId": 2,
+            "url": "..\/pictures\/computerlab.jpg",
+            "title": "Computer Laboratory",
+            "description": "Modern computer lab facilities",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 28,
+            "albumId": 2,
+            "url": "..\/pictures\/shsroom.jpg",
+            "title": "Senior High School Room",
+            "description": "SHS classroom",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 29,
+            "albumId": 2,
+            "url": "..\/pictures\/shsroom1.jpg",
+            "title": "Senior High School Room 1",
+            "description": "SHS classroom 1",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 30,
+            "albumId": 2,
+            "url": "..\/pictures\/shsroom2.jpg",
+            "title": "Senior High School Room 2",
+            "description": "SHS classroom 2",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 31,
+            "albumId": 2,
+            "url": "..\/pictures\/shsroom3.jpg",
+            "title": "Senior High School Room 3",
+            "description": "SHS classroom 3",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 32,
+            "albumId": 2,
+            "url": "..\/pictures\/guidance.jpg",
+            "title": "Guidance Office",
+            "description": "Student guidance and counseling",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 33,
+            "albumId": 2,
+            "url": "..\/pictures\/stage.jpg",
+            "title": "School Stage",
+            "description": "Stage for events and performances",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 34,
+            "albumId": 2,
+            "url": "..\/pictures\/stairs.jpg",
+            "title": "Campus Staircase",
+            "description": "Main campus staircase",
+            "uploadedAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 35,
+            "albumId": 2,
+            "url": "..\/uploads\/gallery\/gallery_1770037687_6980a1b752511.jpg",
+            "title": "test",
+            "description": "",
+            "uploaded": "2026-02-02 14:08:07"
+        }
+    ]
+}

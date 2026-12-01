@@ -1,0 +1,88 @@
+{
+    "subscribers": [
+        {
+            "id": 1,
+            "name": "Website Visitor",
+            "source": "website",
+            "identifier": "session_7d61962a6c83b7bd",
+            "subscribed_date": "2026-01-28 13:08:45",
+            "last_active": "2026-02-01 13:08:45",
+            "total_messages": 12,
+            "status": "active"
+        },
+        {
+            "id": 2,
+            "name": "John Doe",
+            "source": "messenger",
+            "identifier": "psid_123456789",
+            "subscribed_date": "2026-01-23 13:08:45",
+            "last_active": "2026-02-02 11:08:45",
+            "total_messages": 45,
+            "status": "active"
+        },
+        {
+            "id": 3,
+            "name": "Jane Smith",
+            "source": "messenger",
+            "identifier": "psid_987654321",
+            "subscribed_date": "2026-01-26 13:08:45",
+            "last_active": "2026-01-28 13:08:45",
+            "total_messages": 8,
+            "status": "inactive"
+        },
+        {
+            "id": 4,
+            "name": "Website Visitor",
+            "source": "website",
+            "identifier": "chat_1770713465792_u1zawstve",
+            "subscribed_date": "2026-02-10 08:51:49",
+            "last_active": "2026-02-13 22:41:34",
+            "total_messages": 2,
+            "status": "active"
+        },
+        {
+            "id": 5,
+            "name": "Website Visitor",
+            "source": "website",
+            "identifier": "chat_1770718266382_rm53ijy2s",
+            "subscribed_date": "2026-02-10 10:11:15",
+            "last_active": "2026-02-10 10:11:15",
+            "total_messages": 1,
+            "status": "active"
+        },
+        {
+            "id": 6,
+            "name": "Website Visitor",
+            "source": "website",
+            "identifier": "chat_1770718437385_xq2m24l1k",
+            "subscribed_date": "2026-02-10 20:34:48",
+            "last_active": "2026-02-11 22:30:12",
+            "total_messages": 11,
+            "status": "active"
+        },
+        {
+            "id": 7,
+            "name": "Gab Baniqued",
+            "source": "messenger",
+            "identifier": "psid_26184068051248090",
+            "subscribed_date": "2026-02-13 22:11:20",
+            "last_active": "2026-02-13 22:11:27",
+            "total_messages": 3,
+            "status": "active"
+        },
+        {
+            "id": 8,
+            "name": "Messenger User",
+            "source": "messenger",
+            "identifier": "psid_26212750948363198",
+            "subscribed_date": "2026-02-13 22:58:55",
+            "last_active": "2026-02-13 23:01:07",
+            "total_messages": 4,
+            "status": "active"
+        }
+    ],
+    "total_count": 8,
+    "active_count": 7,
+    "messenger_count": 4,
+    "website_count": 4
+}

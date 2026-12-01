@@ -1,0 +1,12 @@
+{
+    "users": [
+        {
+            "id": 1,
+            "fullName": "Admin User",
+            "email": "admin@spist.edu.ph",
+            "password": "$2y$10$Vn8vTF\/o3C09ZPB3O2HoJe\/NzGfUsaRDmi4rWI3IcqdgkIkzNi2dq",
+            "role": "admin",
+            "created": "2026-01-23 09:49:45"
+        }
+    ]
+}

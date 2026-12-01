@@ -1,0 +1,81 @@
+{
+    "articles": [
+        {
+            "title": "Welcome to SPIST's New Academic Year 2025",
+            "summary": "We are excited to welcome all students, faculty, and staff to the new academic year. This year promises to be filled with new opportunities and achievements.",
+            "author": "SPIST Administration",
+            "date": "2025-01-15",
+            "category": "Academic",
+            "campus": "both",
+            "image": "..\/uploads\/news\/news_1769883198_697e463e1b1cd.jpg",
+            "featured": true,
+            "published": true,
+            "content": "<p>We are excited to welcome all students, faculty, and staff to the new academic year. This year promises to be filled with new opportunities, challenges, and achievements as we continue our commitment to quality education.<\/p>",
+            "id": 1
+        },
+        {
+            "id": 2,
+            "title": "SPIST Carsadang Bago Campus Grand Opening",
+            "summary": "Join us in celebrating the grand opening of our newest campus in Carsadang Bago. This expansion represents our dedication to making quality education more accessible.",
+            "content": "Join us in celebrating the grand opening of our newest campus in Carsadang Bago. This expansion represents our dedication to making quality education more accessible to students across Cavite.",
+            "author": "SPIST Administration",
+            "date": "2023-06-01",
+            "category": "Campus News",
+            "campus": "carsadangbago",
+            "image": "",
+            "featured": true,
+            "published": true
+        },
+        {
+            "id": 3,
+            "title": "Enrollment for School Year 2025-2026 Now Open",
+            "summary": "SPIST is now accepting enrollments for the upcoming school year 2025-2026. Visit our admissions office or check our website for requirements.",
+            "content": "SPIST is now accepting enrollments for the upcoming school year 2025-2026. Visit our admissions office or check our website for enrollment requirements and procedures.",
+            "author": "Admissions Office",
+            "date": "2025-03-01",
+            "category": "Admissions",
+            "campus": "both",
+            "image": "",
+            "featured": false,
+            "published": true
+        },
+        {
+            "id": 4,
+            "title": "Cat",
+            "author": "Sir Catcelot",
+            "content": "<p><em>To endeavor to encapsulate the quintessence of the domestic cat,&nbsp;Felis catus, is to attempt to capture moonlight in a teacup, or to confine the very essence of a sunbeam within the walls of a mere room; it is a fool's errand, yet one we are compelled to undertake, driven by the profound and ineffable awe this creature inspires. They are, let it be stated without equivocation, a masterpiece of evolutionary artistry, a living paradox whose every movement, every languid blink, every resonant purr, is a verse in a silent, elegant poem dedicated to the reconciliation of opposing forces. Behold them in a state of quiescence: they are the very apotheosis of repose, a creature composed of liquid shadow and softened angles, draped over the velveteen arm of a divan with the negligent grandeur of a fallen monarch, or curled into a perfect, hermetic circle upon a forgotten tome, their rhythmic respiration a subtle metronome measuring the passage of a slumbering afternoon. This profound tranquility, however, is but the placid surface of a deep and fathomless well, for within that slumbering form resides the soul of a peripatetic phantasm, a specter of the ancient world, capable of transmuting, in the space of a single synapse's fire, from a state of absolute somatic surrender into a paragon of ballistic precision. Witness the archetypal hunt: the subtle shift of weight, the almost imperceptible oscillation of the hindquarters, the intense, laser-focused gaze that seems to not merely see the frivolous toy, but to calculate its very trajectory, its mass, its destiny, before unleashing a burst of coiled energy so swift and silent it appears to warp the very fabric of time and space around it\u2014a fleeting, four-legged testament to the fact that we share our domiciles not with a simple pet, but with a miniature leopard whose instincts remain honed to a razor's edge.<\/em><\/p><p><br><\/p><p><em>Their communicative lexicon is a study in sophisticated subtlety, a language eschewing the vulgar cacophony of bark and cry for the refined poetry of gesture and implication. Their affections are not given freely, as common currency, but are rather bestowed, like a benediction from a capricious deity, and are therefore all the more precious. The gentle, deliberate pressure of a forehead against one's hand, the so-called \"bunt,\" is not merely a sign of affection but a complex olfactory ritual, a ceremonial anointing that marks the recipient as belonging to their trusted circle, a mingling of scents that proclaims, \"You are mine, and I am yours.\" The slow, deliberate closing of their luminous eyes in your presence\u2014a languid, trusting blink\u2014is the highest compliment they can pay, a non-verbal sonnet that speaks volumes of a security so profound they can willingly relinquish their vigilant sight in your company. And that purr, that enigmatic, resonant frequency that vibrates through the very marrow of one's being, is a mystery that has baffled sages and scientists alike: is it the rumble of ultimate contentment, a self-soothing balm for a wounded spirit, or perhaps a thaumaturgical oscillation with healing properties for both the emitter and the fortunate recipient upon whose lap they have deigned to repose? They are, without question, hedonistic philosophers in a fur coat, unparalleled connoisseurs of comfort whose existential pursuit is the procurement of the perfect sun-drenched parallelogram upon a Persian rug, the most ergonomic of cardboard boxes, the warmest and most strategically sound laptop keyboard. They are a sublime enigma, a graceful, silent judgment on our own frenetic existences, a living lesson in the profound arts of presence, patience, and the pursuit of perfect, unassailable comfort. To live with a cat is to be perpetually aware of a quiet, majestic sovereignty, a constant, graceful reminder that true peace is found not in the frantic acquisition of things, but in the serene, soul-deep understanding that the universe, for one perfect, purring moment, is in complete and harmonious order.<\/em><\/p>",
+            "category": "Announcements",
+            "date": "2025-10-31",
+            "campus": "anabu",
+            "image": "..\/uploads\/news\/news_1761909479_69049ae774590.jpg",
+            "featured": true,
+            "published": true
+        },
+        {
+            "title": "The New Journey",
+            "summary": "This is a book of cat",
+            "author": "ME",
+            "date": "2025-10-31",
+            "category": "General",
+            "campus": "both",
+            "image": "",
+            "content": "<p>This is a Journey of a Cat<\/p>",
+            "featured": true,
+            "published": true,
+            "id": 5
+        },
+        {
+            "title": "Test",
+            "summary": "sample test",
+            "author": "test",
+            "date": "2025-11-08",
+            "category": "General",
+            "campus": "both",
+            "image": "",
+            "content": "<p>test<\/p>",
+            "featured": false,
+            "published": true,
+            "id": 6
+        }
+    ]
+}

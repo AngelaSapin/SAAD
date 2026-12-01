@@ -1,0 +1,128 @@
+{
+    "subscribers": [
+        {
+            "id": 1,
+            "name": "Website Visitor",
+            "source": "website",
+            "identifier": "session_7d61962a6c83b7bd",
+            "subscribed_date": "2026-01-28 13:08:45",
+            "last_active": "2026-02-01 13:08:45",
+            "total_messages": 12,
+            "status": "active"
+        },
+        {
+            "id": 2,
+            "name": "John Doe",
+            "source": "messenger",
+            "identifier": "psid_123456789",
+            "subscribed_date": "2026-01-23 13:08:45",
+            "last_active": "2026-02-02 11:08:45",
+            "total_messages": 45,
+            "status": "active"
+        },
+        {
+            "id": 3,
+            "name": "Jane Smith",
+            "source": "messenger",
+            "identifier": "psid_987654321",
+            "subscribed_date": "2026-01-26 13:08:45",
+            "last_active": "2026-01-28 13:08:45",
+            "total_messages": 8,
+            "status": "inactive"
+        },
+        {
+            "id": 4,
+            "name": "Website Visitor",
+            "source": "website",
+            "identifier": "chat_1771026387507_mnwoo9s5b",
+            "subscribed_date": "2026-02-13 23:47:48",
+            "last_active": "2026-02-13 23:48:05",
+            "total_messages": 2,
+            "status": "active"
+        },
+        {
+            "id": 5,
+            "name": "Gab Baniqued",
+            "source": "messenger",
+            "identifier": "psid_26184068051248090",
+            "subscribed_date": "2026-02-14 00:00:02",
+            "last_active": "2026-03-04 06:12:40",
+            "total_messages": 4,
+            "status": "active"
+        },
+        {
+            "id": 6,
+            "name": "Messenger User",
+            "source": "messenger",
+            "identifier": "psid_26212750948363198",
+            "subscribed_date": "2026-02-14 01:12:18",
+            "last_active": "2026-02-20 11:18:01",
+            "total_messages": 6,
+            "status": "active"
+        },
+        {
+            "id": 7,
+            "name": "Website Visitor",
+            "source": "website",
+            "identifier": "chat_1770718437385_xq2m24l1k",
+            "subscribed_date": "2026-02-14 03:53:02",
+            "last_active": "2026-02-14 04:08:55",
+            "total_messages": 3,
+            "status": "active"
+        },
+        {
+            "id": 8,
+            "name": "Website Visitor",
+            "source": "website",
+            "identifier": "chat_1771208241920_sfcivl6db",
+            "subscribed_date": "2026-02-16 02:17:26",
+            "last_active": "2026-02-16 03:02:09",
+            "total_messages": 5,
+            "status": "active"
+        },
+        {
+            "id": 9,
+            "name": "Website Visitor",
+            "source": "website",
+            "identifier": "chat_1771944322385_8yquzvg82",
+            "subscribed_date": "2026-02-24 14:47:45",
+            "last_active": "2026-02-24 14:47:45",
+            "total_messages": 1,
+            "status": "active"
+        },
+        {
+            "id": 10,
+            "name": "Website Visitor",
+            "source": "website",
+            "identifier": "chat_1772100776017_h6erai6sk",
+            "subscribed_date": "2026-02-26 10:13:05",
+            "last_active": "2026-02-26 10:26:57",
+            "total_messages": 4,
+            "status": "active"
+        },
+        {
+            "id": 11,
+            "name": "Website Visitor",
+            "source": "website",
+            "identifier": "chat_1772102978341_8mdsi6qhj",
+            "subscribed_date": "2026-02-26 11:05:28",
+            "last_active": "2026-02-27 15:16:17",
+            "total_messages": 7,
+            "status": "active"
+        },
+        {
+            "id": 12,
+            "name": "Website Visitor",
+            "source": "website",
+            "identifier": "chat_1772438806835_5q6hqkrnk",
+            "subscribed_date": "2026-03-02 08:12:16",
+            "last_active": "2026-03-02 08:12:16",
+            "total_messages": 1,
+            "status": "active"
+        }
+    ],
+    "total_count": 6,
+    "active_count": 5,
+    "messenger_count": 4,
+    "website_count": 2
+}

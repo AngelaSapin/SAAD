@@ -1,0 +1,8 @@
+{
+  "admin": {
+    "username": "admin",
+    "password": "$2y$10$Owd7T437Ya0EbVg9o1TZcesaoyuHlVdPUAn9ZuJSEogmVFuvOT/Ji",
+    "email": "admin@spist.edu.ph",
+    "session_timeout": 1800
+  }
+}

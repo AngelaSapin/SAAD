@@ -1,0 +1,39 @@
+/* Carsadang Bago Campus Specific Styles */
+
+/* Campus Hero with Carsadang Bago background */
+.campus-hero-carbag {
+    background: linear-gradient(var(--hero-overlay), var(--hero-overlay)),
+                url('../pictures/carsadangbago.jpg') center/cover;
+}
+
+/* All other styles inherited from anabu/campus.css through parent styles.css */
+
+/* Responsive Design */
+@media (max-width: 968px) {
+    .campus-hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .about-campus-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .programs-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .hero-stats {
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .campus-hero h1 {
+        font-size: 2rem;
+    }
+    
+    .stat-item {
+        font-size: 0.95rem;
+    }
+}

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carsadang Bago Campus Facilities - SPIST</title>
+    <meta name="description" content="Explore SPIST Carsadang Bago Campus facilities and modern learning spaces">
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../spist/styles.css">
+    <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <a href="../spist/index.html" class="logo">
+                    <img src="../spist logo.png" alt="SPIST Logo" class="logo-img">
+                    <span>SPIST</span>
+                </a>
+                
+                <button class="mobile-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <div class="nav-right">
+                    <ul class="nav-menu">
+                        <li><a href="../spist/index.html">Home</a></li>
+                        <li><a href="../pages/news.html">News</a></li>
+                        <li><a href="../pages/admissions.html">Admissions</a></li>
+                        <li><a href="../pages/contact.html">Contact</a></li>
+                        <li><a href="../pages/careers.html">Careers</a></li>
+                    </ul>
+                    
+                    <div class="nav-actions">
+                        <button class="search-btn" aria-label="Search">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Campus Selector -->
+        <div class="campus-bar">
+            <div class="container">
+                <div class="campus-links">
+                    <a href="../anabu/index.html" class="campus-link">
+                        <i class="fas fa-map-marker-alt"></i> Anabu Campus
+                    </a>
+                    <a href="../carsadangbago/index.html" class="campus-link active">
+                        <i class="fas fa-map-marker-alt"></i> Carsadang Bago Campus
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb-section">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../spist/index.html"><i class="fas fa-home"></i> Home</a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="../carsadangbago/index.html">Carsadang Bago Campus</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Facilities Gallery</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Hero -->
+    <section class="gallery-hero">
+        <div class="container">
+            <div class="gallery-hero-content">
+                <span class="gallery-badge">
+                    <i class="fas fa-images"></i> Photo Gallery
+                </span>
+                <h1>Carsadang Bago Campus Facilities</h1>
+                <p>Explore our state-of-the-art facilities designed to enhance your learning experience</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section">
+        <div class="container">
+            <!-- Gallery Grid -->
+            <div class="gallery-grid">
+               
+                <!-- Campus View (room2.jpg) -->
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="../pictures/room2.jpg" alt="Campus View - Carsadang Bago Campus" loading="lazy">
+                        <div class="gallery-overlay">
+                            <button class="view-btn" onclick="openLightbox(0)">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3>Campus View</h3>
+                        <p>Clean and organized corridors</p>
+                    </div>
+                </div>
+
+                <!-- Campus View 2 (room4.jpg) -->
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="../pictures/room4.jpg" alt="Campus View 2 - Carsadang Bago Campus" loading="lazy">
+                        <div class="gallery-overlay">
+                            <button class="view-btn" onclick="openLightbox(1)">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3>Campus View 2</h3>
+                        <p>Another perspective of campus corridors</p>
+                    </div>
+                </div>
+
+                <!-- Main Hallway (hallway.jpg) -->
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="../pictures/hallway.jpg" alt="Main Hallway - Carsadang Bago Campus" loading="lazy">
+                        <div class="gallery-overlay">
+                            <button class="view-btn" onclick="openLightbox(2)">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3>Main Hallway</h3>
+                        <p>Spacious and well-lit corridors</p>
+                    </div>
+                </div>
+
+                <!-- Main hallway 2 (room3.jpg) -->
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="../pictures/room3.jpg" alt="Main hallway 2 - Carsadang Bago Campus" loading="lazy">
+                        <div class="gallery-overlay">
+                            <button class="view-btn" onclick="openLightbox(3)">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3>Main hallway 2</h3>
+                        <p>Modern hallway design</p>
+                    </div>
+                </div>
+
+                <!-- Main hallway 3 (room1.jpg) -->
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="../pictures/room1.jpg" alt="Main hallway 3 - Carsadang Bago Campus" loading="lazy">
+                        <div class="gallery-overlay">
+                            <button class="view-btn" onclick="openLightbox(4)">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3>Main hallway 3</h3>
+                        <p>Additional hallway view</p>
+                    </div>
+                </div>
+
+                <!-- Library -->
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="../pictures/library.jpg" alt="Campus Library - Carsadang Bago Campus" loading="lazy">
+                        <div class="gallery-overlay">
+                            <button class="view-btn" onclick="openLightbox(5)">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3>Campus Library</h3>
+                        <p>Quiet study space with resources</p>
+                    </div>
+                </div>
+
+                <!-- Science Laboratories -->
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="../pictures/biology.jpg" alt="Biology Laboratory - Carsadang Bago Campus" loading="lazy">
+                        <div class="gallery-overlay">
+                            <button class="view-btn" onclick="openLightbox(6)">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3>Biology Laboratory</h3>
+                        <p>Equipped for biological studies</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="../pictures/chemistry.jpg" alt="Chemistry Laboratory - Carsadang Bago Campus" loading="lazy">
+                        <div class="gallery-overlay">
+                            <button class="view-btn" onclick="openLightbox(7)">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3>Chemistry Laboratory</h3>
+                        <p>Modern chemistry lab equipment</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="../pictures/physics.jpg" alt="Physics Laboratory - Carsadang Bago Campus" loading="lazy">
+                        <div class="gallery-overlay">
+                            <button class="view-btn" onclick="openLightbox(8)">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3>Physics Laboratory</h3>
+                        <p>Physics experiment facilities</p>
+                    </div>
+                </div>
+
+                <!-- Computer Laboratory - ADDED HERE -->
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="../pictures/computerlab.jpg" alt="Computer Laboratory - Carsadang Bago Campus" loading="lazy">
+                        <div class="gallery-overlay">
+                            <button class="view-btn" onclick="openLightbox(9)">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3>Computer Laboratory</h3>
+                        <p>Modern computer lab with latest technology</p>
+                    </div>
+                </div>
+
+                <!-- SHS Rooms -->
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="../pictures/shsroom.jpg" alt="Senior High School Room - Carsadang Bago Campus" loading="lazy">
+                        <div class="gallery-overlay">
+                            <button class="view-btn" onclick="openLightbox(10)">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3>SHS Classroom 1</h3>
+                        <p>Senior High School learning space</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="../pictures/shsroom1.jpg" alt="Senior High School Room 1 - Carsadang Bago Campus" loading="lazy">
+                        <div class="gallery-overlay">
+                            <button class="view-btn" onclick="openLightbox(11)">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3>SHS Classroom 2</h3>
+                        <p>Another SHS classroom</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="../pictures/shsroom2.jpg" alt="Senior High School Room 2 - Carsadang Bago Campus" loading="lazy">
+                        <div class="gallery-overlay">
+                            <button class="view-btn" onclick="openLightbox(12)">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3>SHS Classroom 3</h3>
+                        <p>SHS specialized room</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="../pictures/shsroom3.jpg" alt="Senior High School Room 3 - Carsadang Bago Campus" loading="lazy">
+                        <div class="gallery-overlay">
+                            <button class="view-btn" onclick="openLightbox(13)">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3>SHS Classroom 4</h3>
+                        <p>Modern SHS facility</p>
+                    </div>
+                </div>
+
+                <!-- Administrative Offices -->
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="../pictures/admin.jpg" alt="Administration Office - Carsadang Bago Campus" loading="lazy">
+                        <div class="gallery-overlay">
+                            <button class="view-btn" onclick="openLightbox(14)">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3>Administration Office</h3>
+                        <p>Campus administrative center</p>
+                    </div>
+                </div>
+
+                <!-- Fixed registrar.jpg spelling -->
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="../pictures/registrar.jpg" alt="Registrar's Office - Carsadang Bago Campus" loading="lazy">
+                        <div class="gallery-overlay">
+                            <button class="view-btn" onclick="openLightbox(15)">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3>Registrar's Office</h3>
+                        <p>Student records and registration</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="../pictures/principalroom.jpg" alt="Principal's Office - Carsadang Bago Campus" loading="lazy">
+                        <div class="gallery-overlay">
+                            <button class="view-btn" onclick="openLightbox(16)">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3>Principal's Office</h3>
+                        <p>Campus leadership office</p>
+                    </div>
+                </div>
+
+                <!-- Support Services -->
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="../pictures/clinic.jpg" alt="School Clinic - Carsadang Bago Campus" loading="lazy">
+                        <div class="gallery-overlay">
+                            <button class="view-btn" onclick="openLightbox(17)">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3>School Clinic</h3>
+                        <p>Student health services</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="../pictures/guidance.jpg" alt="Guidance Office - Carsadang Bago Campus" loading="lazy">
+                        <div class="gallery-overlay">
+                            <button class="view-btn" onclick="openLightbox(18)">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3>Guidance Office</h3>
+                        <p>Student counseling services</p>
+                    </div>
+                </div>
+
+                <!-- Special Facilities -->
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="../pictures/stage.jpg" alt="School Stage - Carsadang Bago Campus" loading="lazy">
+                        <div class="gallery-overlay">
+                            <button class="view-btn" onclick="openLightbox(19)">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3>School Stage</h3>
+                        <p>Events and performances area</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="../pictures/stairs.jpg" alt="Campus Staircase - Carsadang Bago Campus" loading="lazy">
+                        <div class="gallery-overlay">
+                            <button class="view-btn" onclick="openLightbox(20)">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3>Campus Staircase</h3>
+                        <p>Well-designed stairways</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="../pictures/Fitting.jpg" alt="Fitting Room - Carsadang Bago Campus" loading="lazy">
+                        <div class="gallery-overlay">
+                            <button class="view-btn" onclick="openLightbox(21)">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3>Fitting Room</h3>
+                        <p>Uniform and costume fitting area</p>
+                    </div>
+                </div>
+
+                <!-- Faculty -->
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="../pictures/Faculty.jpg" alt="Faculty Area - Carsadang Bago Campus" loading="lazy">
+                        <div class="gallery-overlay">
+                            <button class="view-btn" onclick="openLightbox(22)">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3>Faculty Area</h3>
+                        <p>Teacher's workspace and lounge</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Back to Campus Button -->
+            <div class="gallery-actions">
+                <a href="../carsadangbago/index.html" class="btn btn-outline">
+                    <i class="fas fa-arrow-left"></i> Back to Carsadang Bago Campus
+                </a>
+                <a href="../anabu/index.html" class="btn btn-primary">
+                    View Anabu Campus <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" onclick="closeLightbox()">
+                <i class="fas fa-times"></i>
+            </button>
+            <button class="lightbox-prev" onclick="changeImage(-1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="lightbox-next" onclick="changeImage(1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <img src="" alt="" id="lightbox-img">
+            <div class="lightbox-caption" id="lightbox-caption"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <img src="../spist logo.png" alt="SPIST Logo" class="logo-img">
+                        <span>SPIST</span>
+                    </div>
+                    <p>Home of the Spistians. For more than 26 years, we've been shaping future leaders through quality education.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/spistofficial" aria-label="Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/spistofficial" aria-label="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@spist8592/featured" aria-label="YouTube" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Tia Maria Bldg., E. Aguinaldo Highway, Anabu 2-A, Imus, Cavite</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>(02) 1234-5678</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>inquiry@spist.edu.ph</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 SPIST. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../spist/main.js?v=20260610"></script>
+    <script src="../spist/analytics-tracker.js?v=20260202"></script>
+    <script src="../spist/announcements.js?v=20260202"></script>
+    <script src="gallery.js?v=20260202"></script>
+</body>
+</html>
