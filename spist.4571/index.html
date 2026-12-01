@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPIST - Southern Philippines Institute of Science and Technology</title>
+    <meta name="description" content="Home of the Spistians. Quality education for over 26 years.">
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="calendar-widget.css">
+    <link rel="stylesheet" href="news-widget.css">
+    <link rel="stylesheet" href="brochure-modal.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <a href="#" class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>SPIST</span>
+                </a>
+                
+                <button class="mobile-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <div class="nav-right">
+                    <ul class="nav-menu">
+                        <li><a href="#" class="active">Home</a></li>
+                        <li><a href="../pages/news.html">News</a></li>
+                        <li><a href="../pages/admissions.html">Admissions</a></li>
+                        <li><a href="../pages/contact.html">Contact</a></li>
+                        <li><a href="../pages/careers.html">Careers</a></li>
+                    </ul>
+                    
+                    <div class="nav-actions">
+                        <button class="search-btn" aria-label="Search">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Campus Selector -->
+        <div class="campus-bar">
+            <div class="container">
+                <div class="campus-links">
+                    <a href="../anabu/index.html" class="campus-link">
+                        <i class="fas fa-map-marker-alt"></i> Anabu Campus
+                    </a>
+                    <a href="../carsadangbago/index.html" class="campus-link">
+                        <i class="fas fa-map-marker-alt"></i> Carsadang Bago Campus
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="container">
+                <h1 class="hero-title">Welcome to SPIST</h1>
+                <p class="hero-subtitle">Southern Philippines Institute of Science and Technology</p>
+                <p class="hero-text">Home of the Spistians - Shaping Future Leaders for Over 26 Years</p>
+                <div class="hero-buttons">
+                    <a href="../brochures/brochure-selection.html" class="btn btn-primary">
+                        <i class="fas fa-download"></i> Download Brochure
+                    </a>
+                    <a href="#about" class="btn btn-outline">Learn More</a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-video">
+                    <iframe 
+                        src="https://www.youtube.com/embed/EuqsuZ8JbAU" 
+                        title="SPIST Video" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="about-content">
+                    <h2 class="section-title">About SPIST</h2>
+                    <p class="lead">For more than <strong>26 years</strong>, SPIST has been recognized for its <strong>academic excellence</strong> in forming the country's most successful professionals across various industries.</p>
+                    <ul class="about-features">
+                        <li><i class="fas fa-check-circle"></i> 26+ Years of Excellence</li>
+                        <li><i class="fas fa-check-circle"></i> Industry-Ready Programs</li>
+                        <li><i class="fas fa-check-circle"></i> Expert Faculty</li>
+                        <li><i class="fas fa-check-circle"></i> Modern Facilities</li>
+                    </ul>
+                    <a href="../pages/about.html" class="btn btn-primary" style="margin-top: 1.5rem;">
+                        <i class="fas fa-info-circle"></i> Learn More About Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Campuses Section -->
+    <section class="campuses">
+        <div class="container">
+            <h2 class="section-title text-center">Our Campuses</h2>
+            <p class="section-subtitle text-center">Two world-class campuses in Imus, Cavite</p>
+            
+            <div class="campus-grid">
+                <!-- Anabu Campus -->
+                <div class="campus-card">
+                    <div class="campus-image">
+                        <img src="../pictures/anabupic.jpg" alt="Anabu Campus">
+                        <div class="campus-overlay">
+                            <a href="../anabu/index.html" class="btn btn-light">Explore Campus</a>
+                        </div>
+                    </div>
+                    <div class="campus-info">
+                        <h3>Anabu Campus</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Tia Maria Bldg., E. Aguinaldo Highway, Anabu 2-A, Imus, Cavite</p>
+                        <div class="campus-features">
+                            <span class="badge"><i class="fas fa-flask"></i> Science Labs</span>
+                            <span class="badge"><i class="fas fa-book"></i> Library</span>
+                            <span class="badge"><i class="fas fa-laptop"></i> Computer Labs</span>
+                        </div>
+                        <a href="../gallery_section_anabu/index.html" class="link-arrow">
+                            View Facilities <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Carsadang Bago Campus -->
+                <div class="campus-card">
+                    <div class="campus-image">
+                        <img src="../pictures/carsadangbago.jpg" alt="Carsadang Bago Campus">
+                        <div class="campus-overlay">
+                            <a href="../carsadangbago/index.html" class="btn btn-light">Explore Campus</a>
+                        </div>
+                    </div>
+                    <div class="campus-info">
+                        <h3>Carsadang Bago Campus</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Carsadang Bago, Imus, Cavite</p>
+                        <div class="campus-features">
+                            <span class="badge"><i class="fas fa-graduation-cap"></i> Senior High</span>
+                            <span class="badge"><i class="fas fa-users"></i> Student Center</span>
+                            <span class="badge"><i class="fas fa-futbol"></i> Sports Facility</span>
+                        </div>
+                        <a href="../gallery_section_carbag/index.html" class="link-arrow">
+                            View Facilities <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Actions Section -->
+    <section class="quick-actions">
+        <div class="container">
+            <div class="actions-grid">
+                <div class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>Apply Now</h3>
+                    <p>Start your journey with us</p>
+                    <a href="../pages/admissions.html" class="btn btn-primary">Get Started</a>
+                </div>
+                <div class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Programs</h3>
+                    <p>Explore our courses</p>
+                    <a href="../pages/about.html#programs" class="btn btn-primary">View Programs</a>
+                </div>
+                <div class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Events</h3>
+                    <p>Stay updated with campus life</p>
+                    <a href="../pages/news.html" class="btn btn-primary">See Events</a>
+                </div>
+                <div class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Contact Us</h3>
+                    <p>Get in touch with us</p>
+                    <a href="../pages/contact.html" class="btn btn-primary">Send Message</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Widgets Section - News and Calendar -->
+    <section class="widgets-section">
+        <div class="container">
+            <div class="widgets-grid">
+                <!-- News Widget -->
+                <div id="homepage-news"></div>
+                
+                <!-- Calendar Widget -->
+                <div id="homepage-calendar"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>SPIST</span>
+                    </div>
+                    <p>Home of the Spistians. For more than 26 years, we've been shaping future leaders through quality education.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/spistofficial" aria-label="Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/spistofficial" aria-label="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@spist8592/featured" aria-label="YouTube" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Tia Maria Bldg., E. Aguinaldo Highway, Anabu 2-A, Imus, Cavite</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>(02) 1234-5678</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>inquiry@spist.edu.ph</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 SPIST. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="main.js?v=20260202"></script>
+    <script src="calendar-widget.js?v=20260202"></script>
+    <script src="news-widget.js?v=20260202"></script>
+    <script src="analytics-tracker.js?v=20260202"></script>
+    <script src="settings-loader.js?v=20260202"></script>
+    <script src="announcements.js?v=20260202"></script>
+    
+    <!-- NEW: Chatbot Widget (Facebook Messenger Style) -->
+    <link rel="stylesheet" href="chatbot-widget.css?v=20260202">
+    <script src="chatbot-widget.js?v=20260202"></script>
+</body>
+</html>
