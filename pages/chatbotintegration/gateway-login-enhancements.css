@@ -1,0 +1,435 @@
+/* ========================================
+   GATEWAY & LOGIN — VISUAL ENHANCEMENTS
+   Modern, polished UI for admin pages
+   ======================================== */
+
+/* ——————————————————————————————
+   GATEWAY PAGE — LEFT SIDEBAR
+   —————————————————————————————— */
+
+/* Floating decorative shapes in sidebar */
+.gw-sidebar-shapes {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.gw-shape {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    animation: gwFloat 18s ease-in-out infinite;
+}
+
+.gw-shape-1 {
+    width: 180px;
+    height: 180px;
+    top: -40px;
+    right: -50px;
+    animation-delay: 0s;
+}
+
+.gw-shape-2 {
+    width: 120px;
+    height: 120px;
+    bottom: 20%;
+    left: -30px;
+    animation-delay: -6s;
+    background: rgba(255, 193, 7, 0.08);
+}
+
+.gw-shape-3 {
+    width: 90px;
+    height: 90px;
+    top: 45%;
+    right: 10%;
+    animation-delay: -12s;
+}
+
+@keyframes gwFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    33%      { transform: translateY(-18px) scale(1.06); }
+    66%      { transform: translateY(12px) scale(0.96); }
+}
+
+/* Pulsing ring around logo */
+.gw-logo-ring {
+    position: relative;
+    display: inline-block;
+}
+
+.gw-logo-ring::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    animation: gwRingPulse 3s ease-in-out infinite;
+}
+
+@keyframes gwRingPulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50%      { transform: scale(1.08); opacity: 0; }
+}
+
+/* Sidebar feature pills */
+.gw-sidebar-features {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+    margin-top: auto;
+    margin-bottom: 1.8rem;
+}
+
+.gw-feature-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(4px);
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.gw-feature-item:hover {
+    background: rgba(255, 255, 255, 0.14);
+    transform: translateX(4px);
+}
+
+.gw-feature-item i {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 193, 7, 0.18);
+    border-radius: 8px;
+    color: #FFD54F;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+/* ——————————————————————————————
+   GATEWAY PAGE — RIGHT SIDE
+   —————————————————————————————— */
+
+.gw-right-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* Subtle spinning accent ring */
+.gw-accent-ring {
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 255, 255, 0.12);
+    animation: gwSpin 50s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes gwSpin {
+    to { transform: rotate(360deg); }
+}
+
+/* Hero card */
+.gw-hero-card {
+    text-align: center;
+    padding: 2.8rem 2.4rem;
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    max-width: 440px;
+    width: 100%;
+    animation: gwCardIn 0.7s ease-out;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.25);
+}
+
+@keyframes gwCardIn {
+    from { opacity: 0; transform: translateY(24px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.gw-hero-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(28, 110, 31, 0.35), rgba(76, 175, 80, 0.25));
+    border: 1px solid rgba(76, 175, 80, 0.3);
+}
+
+.gw-hero-icon i {
+    font-size: 24px;
+    color: #81C784;
+}
+
+.gw-hero-card h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.6rem;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.gw-hero-sub {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.72);
+    margin-bottom: 1.8rem;
+}
+
+/* Override proceed button inside hero card */
+.gw-proceed-btn {
+    width: 100%;
+    padding: 14px 28px;
+    font-size: 1rem;
+    border-radius: 12px;
+    margin-bottom: 1.6rem;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 18px rgba(28, 110, 31, 0.35);
+}
+
+.gw-proceed-btn:hover:not(:disabled) {
+    box-shadow: 0 6px 24px rgba(28, 110, 31, 0.5);
+}
+
+/* Bottom stat row */
+.gw-hero-stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gw-stat {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.gw-stat i {
+    font-size: 13px;
+    color: rgba(255, 193, 7, 0.7);
+}
+
+.gw-stat-divider {
+    width: 1px;
+    height: 16px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* ——————————————————————————————
+   LOGIN PAGE — ENHANCEMENTS
+   —————————————————————————————— */
+
+/* Ambient floating shapes behind the card */
+.lg-ambient {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.lg-ambient-shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.45;
+    filter: blur(60px);
+    animation: lgAmbient 20s ease-in-out infinite;
+}
+
+.lg-as-1 {
+    width: 300px;
+    height: 300px;
+    background: rgba(28, 110, 31, 0.25);
+    top: -80px;
+    right: -60px;
+    animation-delay: 0s;
+}
+
+.lg-as-2 {
+    width: 250px;
+    height: 250px;
+    background: rgba(255, 193, 7, 0.15);
+    bottom: -60px;
+    left: -40px;
+    animation-delay: -7s;
+}
+
+.lg-as-3 {
+    width: 200px;
+    height: 200px;
+    background: rgba(76, 175, 80, 0.18);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: -14s;
+}
+
+@keyframes lgAmbient {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25%      { transform: translate(20px, -15px) scale(1.05); }
+    50%      { transform: translate(-10px, 20px) scale(0.97); }
+    75%      { transform: translate(15px, 10px) scale(1.03); }
+}
+
+/* Glass-styled login card */
+.lg-card {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+    animation: lgCardIn 0.6s ease-out;
+}
+
+@keyframes lgCardIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Logo glow wrapper */
+.lg-logo-glow {
+    position: relative;
+    display: inline-block;
+}
+
+.lg-logo-glow::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.25), transparent 70%);
+    animation: lgGlow 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes lgGlow {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50%      { opacity: 0; transform: scale(1.15); }
+}
+
+/* Enhanced login button */
+.lg-login-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.lg-login-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+    transition: left 0.5s ease;
+}
+
+.lg-login-btn:hover::before {
+    left: 100%;
+}
+
+/* Input focus glow */
+.login-page .input-with-icon input:focus {
+    box-shadow: 0 0 0 3px rgba(28, 110, 31, 0.12), 0 2px 8px rgba(28, 110, 31, 0.08);
+}
+
+/* ——————————————————————————————
+   RESPONSIVE
+   —————————————————————————————— */
+
+@media (max-width: 1024px) {
+    .gw-sidebar-features {
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin-top: 1rem;
+    }
+
+    .gw-feature-item {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+
+    .gw-accent-ring {
+        width: 260px;
+        height: 260px;
+    }
+
+    .gw-hero-card {
+        padding: 2rem 1.6rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .gw-sidebar-shapes {
+        display: none;
+    }
+
+    .gw-accent-ring {
+        display: none;
+    }
+
+    .gw-hero-card {
+        padding: 1.6rem 1.2rem;
+        border-radius: 14px;
+    }
+
+    .gw-hero-card h2 {
+        font-size: 1.3rem;
+    }
+
+    .gw-hero-sub {
+        font-size: 0.82rem;
+    }
+
+    .gw-hero-stats {
+        gap: 10px;
+    }
+
+    .lg-ambient-shape {
+        opacity: 0.25;
+    }
+}
+
+@media (max-width: 480px) {
+    .gw-sidebar-features {
+        display: none;
+    }
+
+    .gw-hero-card {
+        padding: 1.4rem 1rem;
+    }
+
+    .gw-hero-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .gw-hero-icon i {
+        font-size: 20px;
+    }
+}

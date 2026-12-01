@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPIST Administration System - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login-page.css">
+</head>
+<body>
+    <div class="lg-wrapper">
+        <!-- LEFT: Branding Panel -->
+        <div class="lg-brand">
+            <!-- Background decorations -->
+            <div class="lg-brand-shapes">
+                <div class="lg-bshape lg-bshape-1"></div>
+                <div class="lg-bshape lg-bshape-2"></div>
+                <div class="lg-bshape lg-bshape-3"></div>
+            </div>
+
+            <div class="lg-brand-content">
+                <div class="lg-brand-logo">
+                    <img src="../../spist logo.png" alt="SPIST Logo">
+                </div>
+                <h1>Southern Philippines Institute of Science and Technology</h1>
+                <p class="lg-brand-sub">Chatbot Management Portal</p>
+
+                <div class="lg-brand-features">
+                    <div class="lg-feat"><i class="fas fa-robot"></i><span>AI-Powered Chatbot</span></div>
+                    <div class="lg-feat"><i class="fas fa-chart-line"></i><span>Real-time Analytics</span></div>
+                    <div class="lg-feat"><i class="fas fa-headset"></i><span>Live Support Desk</span></div>
+                </div>
+            </div>
+
+            <div class="lg-brand-footer">
+                <p>Home of the Spistians</p>
+                <a href="../../spist/index.html"><i class="fas fa-home"></i> Back to Main Website</a>
+            </div>
+        </div>
+
+        <!-- RIGHT: Login Form Panel -->
+        <div class="lg-form-panel">
+            <!-- Background image layer -->
+            <div class="lg-form-bg"></div>
+            <div class="lg-form-overlay"></div>
+
+            <div class="lg-form-card">
+                <!-- Card header accent -->
+                <div class="lg-card-accent"></div>
+
+                <div class="lg-card-header">
+                    <div class="lg-card-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to your admin account</p>
+                </div>
+
+                <form id="loginForm" class="lg-form">
+                    <div class="lg-field">
+                        <label for="username">Email Address</label>
+                        <div class="lg-input-wrap">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="username" placeholder="admin@spist.edu.ph" required>
+                        </div>
+                    </div>
+
+                    <div class="lg-field">
+                        <label for="password">Password</label>
+                        <div class="lg-input-wrap">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="password" placeholder="Enter your password" required>
+                            <button type="button" class="lg-toggle-pw" id="toggleLoginPassword" tabindex="-1">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg-options">
+                        <label class="lg-remember">
+                            <input type="checkbox" id="remember">
+                            <span class="lg-check-mark"></span>
+                            Remember me
+                        </label>
+                        <a href="#" class="lg-forgot">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="lg-submit" id="loginBtn">
+                        <span class="lg-submit-text"><i class="fas fa-sign-in-alt"></i> Sign In</span>
+                        <span class="lg-submit-loader" style="display:none;"><i class="fas fa-spinner fa-spin"></i> Signing in...</span>
+                    </button>
+                </form>
+
+                <div class="lg-card-divider"></div>
+
+                <div class="lg-card-footer">
+                    <p>Don't have an account? <a href="signup.html">Sign Up</a></p>
+                    <div class="lg-footer-links">
+                        <a href="gateway.html"><i class="fas fa-arrow-left"></i> Gateway</a>
+                        <span class="lg-sep">|</span>
+                        <a href="../../spist/index.html"><i class="fas fa-home"></i> Main Website</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="ui-enhancements.js"></script>
+    <script src="login.js"></script>
+    <script src="chatbot-admin-auth.js"></script>
+</body>
+</html>

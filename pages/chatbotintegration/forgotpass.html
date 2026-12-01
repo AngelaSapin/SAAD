@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPIST Administration System - Forgot Password</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="chatbotinteg.css">
+    <link rel="stylesheet" href="ui-enhancements.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <!-- SPIST Logo -->
+                <div class="spist-logo">
+                    <img src="../../spist logo.png" alt="SPIST Logo" class="logo-img">
+                </div>
+                <h1>SPIST Administration System</h1>
+                <p>Reset Your Password - Chatbot Management</p>
+            </div>
+            
+            <form id="forgotPassForm">
+                <div class="instructions">
+                    <p>Enter your SPIST email address and we'll send you instructions to reset your password.</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" placeholder="Enter your SPIST email address" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="login-btn" id="resetBtn">
+                    <i class="fas fa-paper-plane"></i> Send Reset Link
+                </button>
+                
+                <!-- Success message (hidden by default) -->
+                <div class="success-message" id="successMessage" style="display: none;">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <strong>Reset Link Sent!</strong><br>
+                        <small>Check your email for password reset instructions.</small>
+                    </div>
+                </div>
+                
+                <!-- ADDED: Back to Login text (not a link) -->
+                <div class="account-links" style="margin-top: 20px; text-align: center;">
+                    <p class="back-to-login-text"><i class="fas fa-arrow-left"></i> Back to Login</p>
+                </div>
+            </form>
+            
+            <div class="login-footer">
+                <p><a href="gateway.html" id="backToPortal"><i class="fas fa-arrow-left"></i> Back to Gateway</a> | <a href="../../spist/index.html"><i class="fas fa-home"></i> Main Website</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="ui-enhancements.js"></script>
+    <script src="forgotpass.js"></script>
+    <script src="chatbot-admin-auth.js"></script>
+    
+    <!-- Chatbot Widget -->
+    <link rel="stylesheet" href="../../spist/chatbot-widget.css?v=20260304">
+    <script src="../../spist/chatbot-widget.js?v=20260304"></script>
+</body>
+</html>

@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - SPIST</title>
+    <meta name="description" content="Learn about SPIST - Over 26 years of academic excellence and industry-ready education">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../spist/styles.css">
+    <style>
+        /* Prevent horizontal scrollbars */
+        html {
+            overflow-x: hidden;
+        }
+        
+        body {
+            overflow-x: hidden;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        .about-hero {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            padding: 100px 0 80px;
+            text-align: center;
+            color: #ffffff;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .about-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+        
+        .about-hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+        
+        .about-section {
+            padding: 80px 0;
+            position: relative;
+            z-index: 2;
+            background: var(--bg-primary);
+            scroll-margin-top: 80px;
+        }
+        
+        .about-section.bg-light {
+            background: var(--bg-secondary);
+        }
+        
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .about-intro {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+        
+        .section-heading {
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .subsection-heading {
+            font-size: 1.8rem;
+            color: var(--color-primary);
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .subsection-heading i {
+            font-size: 1.5rem;
+        }
+        
+        .content-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .highlight-box {
+            background: var(--bg-tertiary);
+            border-left: 4px solid var(--color-primary);
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            width: 100%;
+        }
+        
+        .highlight-box h3 {
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+            width: 100%;
+        }
+        
+        .value-card {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px var(--shadow);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            width: 100%;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px var(--shadow-lg);
+        }
+        
+        .value-card i {
+            font-size: 3rem;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+        
+        .value-card h3 {
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .value-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+            margin-top: 2rem;
+            width: 100%;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: var(--color-primary);
+        }
+        
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            position: relative;
+            width: 100%;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: auto;
+            margin-left: 0;
+            text-align: right;
+            padding-right: 3rem;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: auto;
+            margin-right: 0;
+            text-align: left;
+            padding-left: 3rem;
+        }
+        
+        .timeline-content {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px var(--shadow);
+            width: 45%;
+            position: relative;
+        }
+        
+        .timeline-year {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--color-accent);
+            border: 4px solid var(--bg-primary);
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .stats-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+            width: 100%;
+        }
+        
+        .stat-box {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px var(--shadow);
+            border-top: 4px solid var(--color-primary);
+        }
+        
+        .stat-box .number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-box .label {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            padding: 60px 0;
+            text-align: center;
+            color: #ffffff;
+            margin-top: 4rem;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+        
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .cta-buttons .btn {
+            background: #ffffff;
+            color: var(--color-primary);
+            padding: 15px 40px;
+            font-size: 1.1rem;
+        }
+        
+        .cta-buttons .btn:hover {
+            background: var(--color-accent);
+            color: #ffffff;
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 968px) {
+            .about-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .about-hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-heading {
+                font-size: 2rem;
+            }
+            
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .timeline-content {
+                width: calc(100% - 70px);
+                margin-left: 50px !important;
+                margin-right: 0 !important;
+                text-align: left !important;
+                padding-left: 1.5rem !important;
+                padding-right: 1.5rem !important;
+            }
+            
+            .timeline-dot {
+                left: 20px;
+            }
+            
+            .values-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .stats-showcase {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .about-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .about-hero p {
+                font-size: 1rem;
+            }
+            
+            .section-heading {
+                font-size: 1.75rem;
+            }
+            
+            .subsection-heading {
+                font-size: 1.5rem;
+            }
+            
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .cta-buttons .btn {
+                width: 100%;
+            }
+        }
+
+        /* ========== SCROLL ANIMATIONS ========== */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-reveal-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .scroll-reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scroll-reveal-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .scroll-reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scroll-reveal-scale {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .scroll-reveal-scale.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Stagger delay for multiple items */
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+        .delay-4 { transition-delay: 0.4s; }
+        .delay-5 { transition-delay: 0.5s; }
+        .delay-6 { transition-delay: 0.6s; }
+
+        /* Enhanced hover effects for interactive elements */
+        .value-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px var(--shadow-lg);
+        }
+
+        /* Timeline dot pulse animation */
+        .timeline-dot {
+            position: relative;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(76, 175, 80, 0);
+            }
+        }
+
+        /* Stat boxes count-up effect */
+        .stat-box .number {
+            display: inline-block;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        .stat-box:hover .number {
+            transform: scale(1.2);
+            color: var(--color-secondary);
+        }
+
+        /* Highlight box */
+        .highlight-box {
+            position: relative;
+        }
+
+        /* Section heading - simplified */
+        .section-heading {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Smooth parallax for hero */
+        .about-hero {
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Icon bounce on reveal */
+        .subsection-heading i {
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .subsection-heading:hover i {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+            .scroll-reveal,
+            .scroll-reveal-left,
+            .scroll-reveal-right {
+                transform: translateY(30px);
+            }
+
+            .scroll-reveal-left.active,
+            .scroll-reveal-right.active {
+                transform: translateY(0) translateX(0);
+            }
+
+            .value-card:hover {
+                transform: translateY(-5px) scale(1.01);
+            }
+        }
+
+        /* ========== QUICK SHORTCUTS SECTION ========== */
+        .shortcuts-section {
+            padding: 60px 0 40px;
+            background: var(--bg-secondary);
+            position: relative;
+            z-index: 2;
+        }
+
+        .shortcuts-section .section-heading {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .shortcuts-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .shortcuts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 1.25rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .shortcut-card {
+            background: var(--bg-card);
+            border-radius: 14px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-color);
+            box-shadow: 0 3px 12px var(--shadow);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .shortcut-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.35s ease;
+        }
+
+        .shortcut-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .shortcut-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 30px var(--shadow-lg);
+            border-color: var(--color-primary);
+        }
+
+        .shortcut-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: #fff;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .shortcut-card:hover .shortcut-icon {
+            transform: scale(1.12) rotate(-3deg);
+        }
+
+        .shortcut-label {
+            font-weight: 600;
+            font-size: 0.92rem;
+            line-height: 1.3;
+        }
+
+        .shortcut-desc {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.35;
+        }
+
+        /* Icon background colors */
+        .sc-home     .shortcut-icon { background: linear-gradient(135deg, #4CAF50, #2E7D32); }
+        .sc-news     .shortcut-icon { background: linear-gradient(135deg, #2196F3, #1565C0); }
+        .sc-admit    .shortcut-icon { background: linear-gradient(135deg, #FF9800, #E65100); }
+        .sc-contact  .shortcut-icon { background: linear-gradient(135deg, #9C27B0, #6A1B9A); }
+        .sc-careers  .shortcut-icon { background: linear-gradient(135deg, #F44336, #C62828); }
+        .sc-alumni   .shortcut-icon { background: linear-gradient(135deg, #00BCD4, #00838F); }
+        .sc-search   .shortcut-icon { background: linear-gradient(135deg, #607D8B, #37474F); }
+        .sc-chatbot  .shortcut-icon { background: linear-gradient(135deg, #3F51B5, #283593); }
+        .sc-anabu    .shortcut-icon { background: linear-gradient(135deg, #4CAF50, #1B5E20); }
+        .sc-carbag   .shortcut-icon { background: linear-gradient(135deg, #8BC34A, #33691E); }
+        .sc-gal-a    .shortcut-icon { background: linear-gradient(135deg, #E91E63, #AD1457); }
+        .sc-gal-c    .shortcut-icon { background: linear-gradient(135deg, #FF5722, #BF360C); }
+        .sc-brochure .shortcut-icon { background: linear-gradient(135deg, #795548, #3E2723); }
+
+        /* "On this page" subsection */
+        .shortcuts-divider {
+            text-align: center;
+            margin: 2.5rem 0 1.5rem;
+            position: relative;
+        }
+
+        .shortcuts-divider span {
+            background: var(--bg-secondary);
+            padding: 0 1.25rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            position: relative;
+            z-index: 1;
+        }
+
+        .shortcuts-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            right: 10%;
+            height: 1px;
+            background: var(--border-color, rgba(128,128,128,0.25));
+        }
+
+        .shortcuts-grid-page {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .shortcut-anchor {
+            background: var(--bg-card);
+            border-radius: 10px;
+            padding: 1rem 1.25rem;
+            text-decoration: none;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 0 2px 8px var(--shadow);
+            transition: all 0.3s ease;
+            border-left: 3px solid var(--color-primary);
+        }
+
+        .shortcut-anchor:hover {
+            transform: translateX(6px);
+            box-shadow: 0 4px 16px var(--shadow-lg);
+            background: var(--color-primary);
+            color: #fff;
+        }
+
+        .shortcut-anchor:hover i {
+            color: #fff;
+        }
+
+        .shortcut-anchor i {
+            font-size: 1.1rem;
+            color: var(--color-primary);
+            width: 20px;
+            text-align: center;
+            transition: color 0.3s ease;
+        }
+
+        .shortcut-anchor span {
+            font-weight: 500;
+            font-size: 0.92rem;
+        }
+
+        @media (max-width: 768px) {
+            .shortcuts-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 1rem;
+            }
+
+            .shortcut-card {
+                padding: 1.2rem 0.75rem;
+            }
+
+            .shortcut-icon {
+                width: 44px;
+                height: 44px;
+                font-size: 1.2rem;
+            }
+
+            .shortcuts-grid-page {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .shortcuts-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .shortcuts-grid-page {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <a href="../spist/index.html" class="logo">
+                    <img src="../spist logo.png" alt="SPIST Logo" class="logo-img">
+                    <span>SPIST</span>
+                </a>
+                
+                <button class="mobile-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <div class="nav-right">
+                    <ul class="nav-menu">
+                        <li><a href="../spist/index.html">Home</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                    </ul>
+                    
+                    <div class="nav-actions">
+                        <button class="search-btn" aria-label="Search">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Campus Selector -->
+        <div class="campus-bar">
+            <div class="container">
+                <div class="campus-links">
+                    <a href="../anabu/index.html" class="campus-link">
+                        <i class="fas fa-map-marker-alt"></i> Anabu Campus
+                    </a>
+                    <a href="../carsadangbago/index.html" class="campus-link">
+                        <i class="fas fa-map-marker-alt"></i> Carsadang Bago Campus
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div class="container">
+            <h1>About SPIST</h1>
+            <p>Home of the Spistians - Shaping Future Leaders Through Quality Education</p>
+        </div>
+    </section>
+
+    <!-- Quick Shortcuts Section -->
+    <section class="shortcuts-section">
+        <div class="container">
+            <h2 class="section-heading scroll-reveal" style="text-align:center; display:block;">
+                <i class="fas fa-compass"></i> Explore SPIST
+            </h2>
+            <p class="shortcuts-subtitle scroll-reveal delay-1">Quick access to everything across our website</p>
+
+            <div class="shortcuts-grid">
+                <!-- Home -->
+                <a href="../spist/index.html" class="shortcut-card sc-home scroll-reveal-scale delay-1">
+                    <div class="shortcut-icon"><i class="fas fa-home"></i></div>
+                    <span class="shortcut-label">Home</span>
+                    <span class="shortcut-desc">Main landing page</span>
+                </a>
+
+                <!-- News -->
+                <a href="news.html" class="shortcut-card sc-news scroll-reveal-scale delay-2">
+                    <div class="shortcut-icon"><i class="fas fa-newspaper"></i></div>
+                    <span class="shortcut-label">News</span>
+                    <span class="shortcut-desc">Latest updates & articles</span>
+                </a>
+
+                <!-- Admissions -->
+                <a href="admissions.html" class="shortcut-card sc-admit scroll-reveal-scale delay-3">
+                    <div class="shortcut-icon"><i class="fas fa-user-graduate"></i></div>
+                    <span class="shortcut-label">Admissions</span>
+                    <span class="shortcut-desc">Enroll & apply now</span>
+                </a>
+
+                <!-- Contact -->
+                <a href="contact.html" class="shortcut-card sc-contact scroll-reveal-scale delay-4">
+                    <div class="shortcut-icon"><i class="fas fa-envelope"></i></div>
+                    <span class="shortcut-label">Contact Us</span>
+                    <span class="shortcut-desc">Get in touch</span>
+                </a>
+
+                <!-- Careers -->
+                <a href="careers.html" class="shortcut-card sc-careers scroll-reveal-scale delay-5">
+                    <div class="shortcut-icon"><i class="fas fa-briefcase"></i></div>
+                    <span class="shortcut-label">Careers</span>
+                    <span class="shortcut-desc">Job opportunities</span>
+                </a>
+
+                <!-- Alumni -->
+                <a href="alumni.html" class="shortcut-card sc-alumni scroll-reveal-scale delay-6">
+                    <div class="shortcut-icon"><i class="fas fa-users"></i></div>
+                    <span class="shortcut-label">Alumni</span>
+                    <span class="shortcut-desc">Alumni network & stories</span>
+                </a>
+
+                <!-- Anabu Campus -->
+                <a href="../anabu/index.html" class="shortcut-card sc-anabu scroll-reveal-scale delay-1">
+                    <div class="shortcut-icon"><i class="fas fa-school"></i></div>
+                    <span class="shortcut-label">Anabu Campus</span>
+                    <span class="shortcut-desc">Main campus details</span>
+                </a>
+
+                <!-- Carsadang Bago Campus -->
+                <a href="../carsadangbago/index.html" class="shortcut-card sc-carbag scroll-reveal-scale delay-2">
+                    <div class="shortcut-icon"><i class="fas fa-university"></i></div>
+                    <span class="shortcut-label">Carsadang Bago</span>
+                    <span class="shortcut-desc">Branch campus info</span>
+                </a>
+
+                <!-- Gallery - Anabu -->
+                <a href="../gallery_section_anabu/index.html" class="shortcut-card sc-gal-a scroll-reveal-scale delay-3">
+                    <div class="shortcut-icon"><i class="fas fa-images"></i></div>
+                    <span class="shortcut-label">Gallery (Anabu)</span>
+                    <span class="shortcut-desc">Campus photo gallery</span>
+                </a>
+
+                <!-- Gallery - Carsadang Bago -->
+                <a href="../gallery_section_carbag/index.html" class="shortcut-card sc-gal-c scroll-reveal-scale delay-4">
+                    <div class="shortcut-icon"><i class="fas fa-camera-retro"></i></div>
+                    <span class="shortcut-label">Gallery (Carbag)</span>
+                    <span class="shortcut-desc">Branch campus photos</span>
+                </a>
+
+                <!-- Brochures -->
+                <a href="../brochures/brochure-selection.html" class="shortcut-card sc-brochure scroll-reveal-scale delay-5">
+                    <div class="shortcut-icon"><i class="fas fa-book-open"></i></div>
+                    <span class="shortcut-label">Brochures</span>
+                    <span class="shortcut-desc">Download info materials</span>
+                </a>
+
+                <!-- Search -->
+                <a href="search.html" class="shortcut-card sc-search scroll-reveal-scale delay-6">
+                    <div class="shortcut-icon"><i class="fas fa-search"></i></div>
+                    <span class="shortcut-label">Search</span>
+                    <span class="shortcut-desc">Find anything on our site</span>
+                </a>
+
+                <!-- Chatbot -->
+                <a href="chatbot.html" class="shortcut-card sc-chatbot scroll-reveal-scale delay-1">
+                    <div class="shortcut-icon"><i class="fas fa-robot"></i></div>
+                    <span class="shortcut-label">Chat with Us</span>
+                    <span class="shortcut-desc">AI assistant & live support</span>
+                </a>
+            </div>
+
+            <!-- On This Page anchors -->
+            <div class="shortcuts-divider scroll-reveal">
+                <span><i class="fas fa-bookmark"></i> On This Page</span>
+            </div>
+
+            <div class="shortcuts-grid-page">
+                <a href="#our-story" class="shortcut-anchor scroll-reveal delay-1">
+                    <i class="fas fa-book"></i>
+                    <span>Our Story</span>
+                </a>
+                <a href="#mission-vision" class="shortcut-anchor scroll-reveal delay-2">
+                    <i class="fas fa-bullseye"></i>
+                    <span>Mission & Vision</span>
+                </a>
+                <a href="#school-seal" class="shortcut-anchor scroll-reveal delay-3">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>School Seal</span>
+                </a>
+                <a href="#objectives" class="shortcut-anchor scroll-reveal delay-4">
+                    <i class="fas fa-crosshairs"></i>
+                    <span>Objectives</span>
+                </a>
+                <a href="#graduate-attributes" class="shortcut-anchor scroll-reveal delay-5">
+                    <i class="fas fa-award"></i>
+                    <span>Graduate Attributes</span>
+                </a>
+                <a href="#our-journey" class="shortcut-anchor scroll-reveal delay-6">
+                    <i class="fas fa-road"></i>
+                    <span>Our Journey</span>
+                </a>
+                <a href="#what-sets-us-apart" class="shortcut-anchor scroll-reveal delay-1">
+                    <i class="fas fa-star"></i>
+                    <span>What Sets Us Apart</span>
+                </a>
+                <a href="#leadership" class="shortcut-anchor scroll-reveal delay-2">
+                    <i class="fas fa-user-tie"></i>
+                    <span>Leadership</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="about-section" id="our-story">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="section-heading scroll-reveal">Our Story</h2>
+                <p class="about-intro scroll-reveal delay-1">
+                    <strong>Founded on December 4, 1999</strong>, the Southern Philippines Institute of Science and Technology (SPIST) 
+                    was born from the collaborative efforts of experienced professionals who shared a common vision: to provide 
+                    quality, affordable, and accessible education in Cavite. Located at Tia Maria Building, Aguinaldo Highway, 
+                    Anabu 2A, Imus, Cavite, SPIST has grown from humble beginnings into one of the region's most respected educational institutions.
+                </p>
+                
+                <div class="highlight-box scroll-reveal-scale delay-2">
+                    <h3><i class="fas fa-users"></i> Our Founders</h3>
+                    <p class="content-text">
+                        The founders of SPIST were experienced professionals from diverse fields: a former school director, 
+                        a teacher with extensive experience in both public and private schools, an Industrial Education graduate 
+                        with IT expertise, a licensed Chemical Engineer turned educator, and a business entrepreneur who provided 
+                        crucial financial support. This unique combination of expertise and dedication laid the foundation for excellence.
+                    </p>
+                </div>
+                
+                <p class="content-text scroll-reveal delay-3">
+                    After months of brainstorming, documentation, and overcoming numerous challenges, SPIST officially opened its 
+                    doors in <strong>June 2000</strong> with an initial enrollment of <strong>285 students</strong>. The institution 
+                    began with twelve (12) bachelor programs under the Commission on Higher Education (CHED) and five (5) technical 
+                    programs under the Technical Education and Skills Development Authority (TESDA).
+                </p>
+                
+                <p class="content-text scroll-reveal delay-4">
+                    The Board of Trustees was formed with a commitment to pursue excellence and develop the innate multiple intelligences 
+                    of young individuals, preparing them to become productive and useful members of society. The school continuously 
+                    adopts the latest trends in technology, ensuring students remain competitive in this fast-changing world.
+                </p>
+                
+                <p class="content-text scroll-reveal delay-5">
+                    Today, SPIST operates two campuses: the main Anabu campus (since 1999) and the Carsadang Bago campus (established 2023), 
+                    serving thousands of students across Cavite and beyond.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section class="about-section bg-light" id="mission-vision">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="section-heading scroll-reveal">Mission & Vision</h2>
+                
+                <div class="subsection-heading scroll-reveal-left delay-1">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Our Mission</h3>
+                </div>
+                <p class="content-text scroll-reveal delay-2">
+                    "To nurture and develop individuals through a technology-integrated skill for a meaningful, productive, 
+                    and God-fearing society."
+                </p>
+                
+                <div class="subsection-heading scroll-reveal-left delay-3">
+                    <i class="fas fa-eye"></i>
+                    <h3>Our Vision</h3>
+                </div>
+                <p class="content-text scroll-reveal delay-4">
+                    "To be a builder of youth, highly-competitive to meet the growing demands of industrialization in the 
+                    process of globalization."
+                </p>
+                
+                <div class="subsection-heading scroll-reveal-left delay-5">
+                    <i class="fas fa-book-open"></i>
+                    <h3>Our Philosophy</h3>
+                </div>
+                <p class="content-text scroll-reveal delay-6">
+                    Southern Philippines Institute of Science & Technology (SPIST) is committed to provide an education that 
+                    will lead the student to learn and to experience his dignity as a human being and to arrive at a goal for 
+                    which God has created him. Through its various courses, extra & co-curriculum activities, and work immersion, 
+                    avenues are opened for the formulation of socially-desirable values and attitude, acquisition of knowledge 
+                    and development of skills, as well as enrichment of potentials and capabilities. These will enable the young 
+                    citizen to be molded into one who is ready to face, accept, appreciate, exercise and fulfill his role for a 
+                    continuous development.
+                </p>
+                
+                <div class="stats-showcase scroll-reveal-scale">
+                    <div class="stat-box delay-1">
+                        <span class="number">1999</span>
+                        <span class="label">Founded</span>
+                    </div>
+                    <div class="stat-box delay-2">
+                        <span class="number">2</span>
+                        <span class="label">Modern Campuses</span>
+                    </div>
+                    <div class="stat-box delay-3">
+                        <span class="number">17</span>
+                        <span class="label">Degree Programs</span>
+                    </div>
+                    <div class="stat-box delay-4">
+                        <span class="number">285</span>
+                        <span class="label">Initial Enrollees (2000)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- School Seal History Section -->
+    <section class="about-section" id="school-seal">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="section-heading scroll-reveal">Our School Seal</h2>
+                
+                <div style="display: flex; flex-direction: column; align-items: center; margin: 2rem 0;">
+                    <img src="../spist logo.png" 
+                         alt="SPIST School Seal - Founded 1999" 
+                         class="scroll-reveal-scale delay-1"
+                         style="max-width: 350px; width: 100%; height: auto; margin-bottom: 2rem; border-radius: 50%; box-shadow: 0 8px 30px var(--shadow-lg); background: white; padding: 20px;">
+                    
+                    <div class="highlight-box scroll-reveal delay-2">
+                        <h3><i class="fas fa-shield-alt"></i> Symbolism & Meaning</h3>
+                        <p class="content-text">
+                            The Seal of the school imposes the ideals for which the school was founded: <strong>Love for country 
+                            and sanctity in education for the attainment of life's goal - for God's Greater Honor and Glory.</strong>
+                        </p>
+                        
+                        <div class="scroll-reveal-left delay-3" style="margin-top: 1.5rem;">
+                            <h4 style="color: var(--color-primary); margin-bottom: 1rem;">
+                                <i class="fas fa-leaf"></i> The Laurel Leaf
+                            </h4>
+                            <p class="content-text">
+                                Surrounding the eagle symbolizes honors and successes received from having studied in this institution.
+                            </p>
+                        </div>
+                        
+                        <div class="scroll-reveal-right delay-4" style="margin-top: 1.5rem;">
+                            <h4 style="color: var(--color-primary); margin-bottom: 1rem;">
+                                <i class="fas fa-dove"></i> The Eagle
+                            </h4>
+                            <p class="content-text">
+                                With its wings spread wide-open stands for welcoming arms, ready to be a part of others in a 
+                                closely-knit family. The eagle represents high ideals, fortitude and strength to survive even 
+                                the toughest environment.
+                            </p>
+                        </div>
+                        
+                        <div class="scroll-reveal-left delay-5" style="margin-top: 1.5rem;">
+                            <h4 style="color: var(--color-primary); margin-bottom: 1rem;">
+                                <i class="fas fa-cog"></i> The Disk & Year 1999
+                            </h4>
+                            <p class="content-text">
+                                At the foot of the eagle is a disk symbolizing technology, and the year <strong>1999</strong> 
+                                stands for the founding year of the institution.
+                            </p>
+                        </div>
+                        
+                        <div class="scroll-reveal-right delay-6" style="margin-top: 1.5rem;">
+                            <h4 style="color: var(--color-primary); margin-bottom: 1rem;">
+                                <i class="fas fa-circle"></i> The Circle
+                            </h4>
+                            <p class="content-text">
+                                These elements are enclosed in a circle which implies that the ideals of SPIST are embodied in 
+                                every student for him to serve God, country and fellowmen.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Objectives Section -->
+    <section class="about-section bg-light" id="objectives">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="section-heading scroll-reveal">Our Objectives</h2>
+                
+                <div class="values-grid" style="grid-template-columns: 1fr; gap: 1.5rem; margin-top: 2rem;">
+                    <div class="value-card scroll-reveal delay-1" style="text-align: left;">
+                        <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                            <i class="fas fa-industry" style="font-size: 2rem; margin-top: 0.25rem;"></i>
+                            <div>
+                                <h3 style="text-align: left;">Industrial Technology Exposure</h3>
+                                <p style="text-align: left;">SPIST develops every student by exposing him to various industrial technology available in the country.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="value-card scroll-reveal delay-2" style="text-align: left;">
+                        <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                            <i class="fas fa-briefcase" style="font-size: 2rem; margin-top: 0.25rem;"></i>
+                            <div>
+                                <h3 style="text-align: left;">Workforce Training</h3>
+                                <p style="text-align: left;">SPIST trains every student to become an educated workforce and skilled workers through work immersion.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="value-card scroll-reveal delay-3" style="text-align: left;">
+                        <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                            <i class="fas fa-graduation-cap" style="font-size: 2rem; margin-top: 0.25rem;"></i>
+                            <div>
+                                <h3 style="text-align: left;">Quality Education</h3>
+                                <p style="text-align: left;">SPIST instills into the mind of every student the attainment of quality education as a dominant source of social change in industrialization.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="value-card scroll-reveal delay-4" style="text-align: left;">
+                        <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                            <i class="fas fa-laptop-code" style="font-size: 2rem; margin-top: 0.25rem;"></i>
+                            <div>
+                                <h3 style="text-align: left;">ICT & Modernization</h3>
+                                <p style="text-align: left;">SPIST develops and trains students to become aware of modernization through an application of ICT.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="value-card scroll-reveal delay-5" style="text-align: left;">
+                        <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                            <i class="fas fa-heart" style="font-size: 2rem; margin-top: 0.25rem;"></i>
+                            <div>
+                                <h3 style="text-align: left;">Values & Quality of Life</h3>
+                                <p style="text-align: left;">SPIST assists every student to internalize the quality of life and desirable values towards expectations about industrialization.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Graduate Attributes Section -->
+    <section class="about-section" id="graduate-attributes">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="section-heading scroll-reveal">Graduate Attributes of SPISTIANS</h2>
+                <p class="content-text scroll-reveal delay-1" style="text-align: center; max-width: 700px; margin: 0 auto 3rem;">
+                    SPIST aims to develop well-rounded graduates equipped with these essential competencies
+                </p>
+                
+                <div class="values-grid">
+                    <div class="value-card scroll-reveal-scale delay-1">
+                        <i class="fas fa-brain"></i>
+                        <h3>Critical Thinking</h3>
+                        <p>Analytical mindset for complex problem evaluation</p>
+                    </div>
+                    
+                    <div class="value-card scroll-reveal-scale delay-2">
+                        <i class="fas fa-puzzle-piece"></i>
+                        <h3>Problem-Solving</h3>
+                        <p>Practical solutions to real-world challenges</p>
+                    </div>
+                    
+                    <div class="value-card scroll-reveal-scale delay-3">
+                        <i class="fas fa-lightbulb"></i>
+                        <h3>Creativity & Innovation</h3>
+                        <p>Forward-thinking approaches to industry needs</p>
+                    </div>
+                    
+                    <div class="value-card scroll-reveal-scale delay-4">
+                        <i class="fas fa-users"></i>
+                        <h3>Teamwork & Collaboration</h3>
+                        <p>Effective cooperation in diverse environments</p>
+                    </div>
+                    
+                    <div class="value-card scroll-reveal-scale delay-5">
+                        <i class="fas fa-comments"></i>
+                        <h3>Communication</h3>
+                        <p>Clear and professional expression of ideas</p>
+                    </div>
+                    
+                    <div class="value-card scroll-reveal-scale delay-6">
+                        <i class="fas fa-user-tie"></i>
+                        <h3>Leadership</h3>
+                        <p>Guiding teams towards common goals</p>
+                    </div>
+                    
+                    <div class="value-card scroll-reveal-scale delay-1">
+                        <i class="fas fa-tasks"></i>
+                        <h3>Project Management</h3>
+                        <p>Organizing and executing initiatives effectively</p>
+                    </div>
+                    
+                    <div class="value-card scroll-reveal-scale delay-2">
+                        <i class="fas fa-sync-alt"></i>
+                        <h3>Adaptability & Resilience</h3>
+                        <p>Thriving in changing circumstances</p>
+                    </div>
+                    
+                    <div class="value-card scroll-reveal-scale delay-3">
+                        <i class="fas fa-book-reader"></i>
+                        <h3>Lifelong Learning</h3>
+                        <p>Continuous self-improvement and growth</p>
+                    </div>
+                    
+                    <div class="value-card scroll-reveal-scale delay-4">
+                        <i class="fas fa-star"></i>
+                        <h3>Professionalism</h3>
+                        <p>High ethical standards in all endeavors</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="about-section bg-light" id="our-journey">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="section-heading scroll-reveal">Our Journey</h2>
+                <p class="content-text scroll-reveal delay-1" style="text-align: center; margin-bottom: 3rem;">
+                    From collaborative vision to educational excellence - the SPIST timeline
+                </p>
+                
+                <div class="timeline">
+                    <div class="timeline-item scroll-reveal-left delay-1">
+                        <div class="timeline-content">
+                            <div class="timeline-year">December 4, 1999</div>
+                            <h3>The Foundation</h3>
+                            <p>SPIST was born at Tia Maria Building, Aguinaldo Highway, Anabu 2A, Imus, Cavite. After months of brainstorming, documentation, and collaboration by experienced professionals, the institution was officially established.</p>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+                    
+                    <div class="timeline-item scroll-reveal-right delay-2">
+                        <div class="timeline-content">
+                            <div class="timeline-year">June 2000</div>
+                            <h3>Opening Day</h3>
+                            <p>SPIST officially opened its doors with <strong>285 initial enrollees</strong>. The institution launched with twelve (12) bachelor programs under CHED and five (5) technical programs under TESDA, proving that education is essential in every Filipino's life.</p>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+                    
+                    <div class="timeline-item scroll-reveal-left delay-3">
+                        <div class="timeline-content">
+                            <div class="timeline-year">Early 2000s</div>
+                            <h3>Board of Trustees Formation</h3>
+                            <p>The Board of Trustees was formed, committed to pursuing excellence and developing the innate multiple intelligences of young individuals to become productive members of society.</p>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+                    
+                    <div class="timeline-item scroll-reveal-right delay-4">
+                        <div class="timeline-content">
+                            <div class="timeline-year">2000s - 2020s</div>
+                            <h3>Continuous Growth</h3>
+                            <p>SPIST adopted the latest trends in technology to make students more competent in the fast-changing world. The institution steadily grew its programs, facilities, and student enrollment while maintaining its commitment to quality education.</p>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+                    
+                    <div class="timeline-item scroll-reveal-left delay-5">
+                        <div class="timeline-content">
+                            <div class="timeline-year">2023</div>
+                            <h3>Carsadang Bago Campus Opens</h3>
+                            <p>SPIST expanded its reach with the establishment of the Carsadang Bago Branch, extending quality education to more communities across Cavite.</p>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+                    
+                    <div class="timeline-item scroll-reveal-right delay-6">
+                        <div class="timeline-content">
+                            <div class="timeline-year">Present (2025)</div>
+                            <h3>26 Years of Excellence</h3>
+                            <p>SPIST continues its mission to be "a builder of youth, highly-competitive to meet the growing demands of industrialization in the process of globalization" - serving students across two campuses with 17 programs and counting.</p>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What Sets Us Apart Section -->
+    <section class="about-section" id="what-sets-us-apart">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="section-heading scroll-reveal">What Sets Us Apart</h2>
+                
+                <div class="subsection-heading scroll-reveal-left delay-1">
+                    <i class="fas fa-briefcase"></i>
+                    <h3>Industry-Ready Programs</h3>
+                </div>
+                <p class="content-text scroll-reveal delay-2">
+                    Our curriculum is designed in collaboration with industry partners, ensuring that our graduates possess the skills 
+                    and knowledge that employers actually need. We don't just teach theory – we prepare students for real careers.
+                </p>
+                
+                <div class="subsection-heading scroll-reveal-left delay-3">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>Expert Faculty</h3>
+                </div>
+                <p class="content-text scroll-reveal delay-4">
+                    Our instructors bring years of industry experience and academic expertise to the classroom. They don't just teach 
+                    from textbooks – they share real-world insights and practical knowledge gained from their professional careers.
+                </p>
+                
+                <div class="subsection-heading scroll-reveal-left delay-5">
+                    <i class="fas fa-building"></i>
+                    <h3>Modern Facilities</h3>
+                </div>
+                <p class="content-text scroll-reveal delay-6">
+                    Both our campuses feature state-of-the-art laboratories, computer rooms, libraries, and learning spaces equipped 
+                    with the latest technology to support hands-on learning and research.
+                </p>
+                
+                <div class="subsection-heading scroll-reveal-left delay-1">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Strong Industry Partnerships</h3>
+                </div>
+                <p class="content-text scroll-reveal delay-2">
+                    We maintain close relationships with leading companies and organizations, providing our students with internship 
+                    opportunities, job placements, and insights into current industry trends and practices.
+                </p>
+                
+                <div class="subsection-heading scroll-reveal-left delay-3">
+                    <i class="fas fa-heart"></i>
+                    <h3>Student Support Services</h3>
+                </div>
+                <p class="content-text scroll-reveal delay-4">
+                    From academic counseling to career guidance, we provide comprehensive support services to ensure every student 
+                    has the resources they need to succeed academically and personally.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Section -->
+    <section class="about-section bg-light" id="leadership">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="section-heading scroll-reveal">Leadership</h2>
+                <p class="content-text scroll-reveal delay-1" style="text-align: center; max-width: 700px; margin: 0 auto 3rem;">
+                    "We believe that this brochure will give you the information you seek, both general about our institute and community, 
+                    but also the information about the numerous programs SPIST has and the campus locations, partnerships, scholarships and many others."
+                </p>
+                
+                <div class="values-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                    <div class="value-card scroll-reveal-scale delay-2" style="padding: 2rem; text-align: center;">
+                        <div style="width: 180px; height: 180px; margin: 0 auto 1.5rem; overflow: hidden; border-radius: 50%; border: 5px solid var(--color-primary); box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+                            <img src="../pictures/ERLINDA_S._MANZANERO.png" alt="Dr. Erlinda S. Manzanero" style="width: 100%; height: 100%; object-fit: cover; object-position: center;">
+                        </div>
+                        <h3 style="color: var(--color-primary); margin-bottom: 0.5rem; font-size: 1.3rem;">DR. ERLINDA S. MANZANERO</h3>
+                        <p style="font-weight: 600; color: var(--color-secondary); margin-bottom: 1rem; font-size: 0.95rem;">President & CEO</p>
+                        <p style="font-size: 0.9rem; color: var(--text-color); line-height: 1.6;">
+                            Leading SPIST's main branch in Anabu with a commitment to delivering quality, affordable, and accessible education to all students.
+                        </p>
+                    </div>
+                    
+                    <div class="value-card scroll-reveal-scale delay-3" style="padding: 2rem; text-align: center;">
+                        <div style="width: 180px; height: 180px; margin: 0 auto 1.5rem; overflow: hidden; border-radius: 50%; border: 5px solid var(--color-secondary); box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+                            <img src="../pictures/JONATHAN_C._GONZALES.png" alt="Mr. Jonathan C. Gonzales" style="width: 100%; height: 100%; object-fit: cover; object-position: center;">
+                        </div>
+                        <h3 style="color: var(--color-primary); margin-bottom: 0.5rem; font-size: 1.3rem;">MR. JONATHAN C. GONZALES</h3>
+                        <p style="font-weight: 600; color: var(--color-secondary); margin-bottom: 1rem; font-size: 0.95rem;">OIC Principal</p>
+                        <p style="font-size: 0.9rem; color: var(--text-color); line-height: 1.6;">
+                            Overseeing operations at the Carsadang Bago Campus, ensuring the same high standards of education reach every SPISTIAN.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="highlight-box scroll-reveal-scale delay-4" style="margin-top: 3rem; text-align: center;">
+                    <p class="content-text" style="font-style: italic; font-size: 1.05rem; margin: 0;">
+                        "I encourage you to visit SPIST, not only with the help of this brochure, but with the help of a walk around our campuses, 
+                        where you can meet the people of our community as well as hear of the promise that the institute makes of delivering quality, 
+                        affordable and accessible education."
+                    </p>
+                    <p style="margin-top: 1rem; font-weight: 600; color: var(--color-primary);">- Dr. Erlinda S. Manzanero</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Join the SPIST Family?</h2>
+            <p>Discover how SPIST can help you achieve your educational and career goals</p>
+            <div class="cta-buttons">
+                <a href="admissions.html" class="btn">
+                    <i class="fas fa-file-alt"></i> Apply Now
+                </a>
+                <a href="../anabu/index.html" class="btn">
+                    <i class="fas fa-map-marker-alt"></i> Visit Our Campuses
+                </a>
+                <a href="contact.html" class="btn">
+                    <i class="fas fa-phone"></i> Contact Us
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <img src="../spist logo.png" alt="SPIST Logo" class="logo-img">
+                        <span>SPIST</span>
+                    </div>
+                    <p>Home of the Spistians. For more than 26 years, we've been shaping future leaders through quality education.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/spistofficial" aria-label="Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/spistofficial" aria-label="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@spist8592/featured" aria-label="YouTube" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Tia Maria Bldg., E. Aguinaldo Highway, Anabu 2-A, Imus, Cavite</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>(02) 1234-5678</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>inquiry@spist.edu.ph</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 SPIST. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="../spist/main.js?v=20260610"></script>
+    <script>
+        // ========== SCROLL REVEAL ANIMATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get all elements with scroll reveal classes
+            const scrollRevealElements = document.querySelectorAll(
+                '.scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .scroll-reveal-scale'
+            );
+            
+            // Intersection Observer options
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1 // Trigger when 10% of element is visible
+            };
+            
+            // Create observer
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Add 'active' class to trigger animation
+                        entry.target.classList.add('active');
+                        
+                        // Optional: Stop observing after animation (performance optimization)
+                        // observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all scroll reveal elements
+            scrollRevealElements.forEach(element => {
+                observer.observe(element);
+            });
+            
+            // Hero parallax effect on scroll (subtle)
+            const hero = document.querySelector('.about-hero');
+            if (hero) {
+                window.addEventListener('scroll', () => {
+                    const scrolled = window.pageYOffset;
+                    const rate = scrolled * 0.5;
+                    hero.style.transform = `translateY(${rate}px)`;
+                });
+            }
+            
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            
+            // Add count-up animation for stat numbers
+            const statNumbers = document.querySelectorAll('.stat-box .number');
+            const animateValue = (element, start, end, duration) => {
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    const currentValue = Math.floor(progress * (end - start) + start);
+                    element.textContent = currentValue;
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    } else {
+                        element.textContent = end; // Ensure final value
+                    }
+                };
+                window.requestAnimationFrame(step);
+            };
+            
+            // Observe stat boxes for count-up animation
+            const statObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+                        entry.target.classList.add('counted');
+                        const numberElement = entry.target.querySelector('.number');
+                        const finalValue = parseInt(numberElement.textContent);
+                        numberElement.textContent = '0';
+                        setTimeout(() => {
+                            animateValue(numberElement, 0, finalValue, 1500);
+                        }, 200);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            document.querySelectorAll('.stat-box').forEach(box => {
+                statObserver.observe(box);
+            });
+        });
+    </script>
+    
+    <!-- Chatbot Widget -->
+    <link rel="stylesheet" href="../spist/chatbot-widget.css?v=20260304">
+    <script src="../spist/analytics-tracker.js?v=20260122"></script>
+    <script src="../spist/chatbot-widget.js?v=20250614b"></script>
+</body>
+</html>

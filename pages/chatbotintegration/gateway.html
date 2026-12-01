@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPIST Administration System - Gateway</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login-page.css">
+</head>
+<body>
+    <div class="lg-wrapper">
+        <!-- LEFT: Branding Panel (identical to login) -->
+        <div class="lg-brand">
+            <div class="lg-brand-shapes">
+                <div class="lg-bshape lg-bshape-1"></div>
+                <div class="lg-bshape lg-bshape-2"></div>
+                <div class="lg-bshape lg-bshape-3"></div>
+            </div>
+
+            <div class="lg-brand-content">
+                <div class="lg-brand-logo">
+                    <img src="../../spist logo.png" alt="SPIST Logo">
+                </div>
+                <h1>Southern Philippines Institute of Science and Technology</h1>
+                <p class="lg-brand-sub">Chatbot Management Portal</p>
+
+                <div class="lg-brand-features">
+                    <div class="lg-feat"><i class="fas fa-robot"></i><span>AI-Powered Chatbot</span></div>
+                    <div class="lg-feat"><i class="fas fa-chart-line"></i><span>Real-time Analytics</span></div>
+                    <div class="lg-feat"><i class="fas fa-headset"></i><span>Live Support Desk</span></div>
+                </div>
+            </div>
+
+            <div class="lg-brand-footer">
+                <p>Home of the Spistians</p>
+                <a href="../../spist/index.html"><i class="fas fa-home"></i> Back to Main Website</a>
+            </div>
+        </div>
+
+        <!-- RIGHT: Gateway Card (same card style as login) -->
+        <div class="lg-form-panel">
+            <div class="lg-form-bg"></div>
+            <div class="lg-form-overlay"></div>
+
+            <div class="lg-form-card">
+                <div class="lg-card-accent"></div>
+
+                <div class="lg-card-header">
+                    <div class="lg-card-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h2>SPIST Administration System</h2>
+                    <p>Manage your chatbot, monitor analytics, and provide live support — all in one place.</p>
+                </div>
+
+                <div class="lg-gateway-body">
+                    <button class="lg-submit" id="proceedToLoginBtn">
+                        <i class="fas fa-sign-in-alt"></i> Proceed to Login
+                    </button>
+                </div>
+
+                <div class="lg-card-divider"></div>
+
+                <div class="lg-card-footer">
+                    <div class="lg-gateway-stats">
+                        <div class="lg-gw-stat"><i class="fas fa-comments"></i><span>Chatbot</span></div>
+                        <span class="lg-sep">|</span>
+                        <div class="lg-gw-stat"><i class="fas fa-users"></i><span>Visitors</span></div>
+                        <span class="lg-sep">|</span>
+                        <div class="lg-gw-stat"><i class="fas fa-ticket-alt"></i><span>Tickets</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="gateway.js"></script>
+    <script src="chatbot-admin-auth.js"></script>
+</body>
+</html>

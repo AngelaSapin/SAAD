@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPIST AI Assistant - Virtual Help Desk</title>
+    <meta name="description" content="Get instant answers to your questions with SPIST's AI-powered virtual assistant">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../spist/styles.css?v=20260610">
+    <link rel="stylesheet" href="pages.css?v=20260610">
+    <link rel="stylesheet" href="chatbot.css?v=20260610">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <a href="../spist/index.html" class="logo">
+                    <img src="../spist logo.png" alt="SPIST Logo" class="logo-img">
+                    <span>SPIST</span>
+                </a>
+                
+                <button class="mobile-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <div class="nav-right">
+                    <ul class="nav-menu">
+                        <li><a href="../spist/index.html">Home</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                    </ul>
+                    
+                    <div class="nav-actions">
+                        <button class="search-btn" aria-label="Search">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Campus Selector -->
+        <div class="campus-bar">
+            <div class="container">
+                <div class="campus-links">
+                    <a href="../anabu/index.html" class="campus-link">
+                        <i class="fas fa-map-marker-alt"></i> Anabu Campus
+                    </a>
+                    <a href="../carsadangbago/index.html" class="campus-link">
+                        <i class="fas fa-map-marker-alt"></i> Carsadang Bago Campus
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="page-hero" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); padding: 4rem 0 3rem; text-align: center; color: white !important;">
+        <div class="container">
+            <h1 style="font-size: 2.5rem; margin-bottom: 15px; font-weight: 700; color: white !important;">
+                <i class="fas fa-robot"></i> SPIST AI Assistant
+            </h1>
+            <p style="font-size: 1.2rem; opacity: 0.95; color: white !important;">Your 24/7 virtual help desk for instant answers</p>
+        </div>
+    </section>
+
+    <!-- Main Chat Section -->
+    <section class="section" style="padding: 60px 0;">
+        <div class="container">
+            <div class="chat-container">
+                <!-- Chat Header -->
+                <div class="chat-header">
+                    <div class="bot-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="bot-info">
+                        <h3>SPIST AI Assistant</h3>
+                        <p class="bot-status">
+                            <span class="status-indicator"></span>
+                            <span id="bot-status-text">Ready to help</span>
+                        </p>
+                    </div>
+                    <div class="chat-actions">
+                        <button class="btn-icon" id="clearChat" title="Clear conversation">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                        <button class="btn-icon" id="minimizeChat" title="Minimize">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chat Messages Area -->
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Welcome Message -->
+                    <div class="message bot-message">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <div class="message-bubble">
+                                <p>👋 Hello! I'm the SPIST AI Assistant. I'm here to help answer your questions about:</p>
+                                <ul>
+                                    <li>📚 Academic programs and admissions</li>
+                                    <li>🏫 Campus facilities and locations</li>
+                                    <li>📅 Events and schedules</li>
+                                    <li>💼 Career opportunities and internships</li>
+                                    <li>📞 Contact information</li>
+                                </ul>
+                                <p><strong>How can I help you today?</strong></p>
+                            </div>
+                            <span class="message-time">Just now</span>
+                        </div>
+                    </div>
+
+                    <!-- Quick Questions -->
+                    <div class="quick-questions">
+                        <p class="quick-questions-label">Quick questions:</p>
+                        <div class="quick-questions-buttons">
+                            <button class="quick-question-btn" data-question="What programs do you offer?">
+                                <i class="fas fa-graduation-cap"></i> Programs Offered
+                            </button>
+                            <button class="quick-question-btn" data-question="How do I apply for admission?">
+                                <i class="fas fa-user-plus"></i> Admissions Process
+                            </button>
+                            <button class="quick-question-btn" data-question="Where are your campuses located?">
+                                <i class="fas fa-map-marker-alt"></i> Campus Locations
+                            </button>
+                            <button class="quick-question-btn" data-question="What are the tuition fees?">
+                                <i class="fas fa-money-bill-wave"></i> Tuition & Fees
+                            </button>
+                            <button class="quick-question-btn" data-question="How can I contact the registrar?">
+                                <i class="fas fa-phone"></i> Contact Info
+                            </button>
+                            <button class="quick-question-btn" data-question="What scholarships are available?">
+                                <i class="fas fa-award"></i> Scholarships
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Typing Indicator -->
+                <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                    <div class="message bot-message">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <div class="message-bubble typing">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Input Area -->
+                <div class="chat-input-area">
+                    <form id="chatForm" class="chat-form">
+                        <div class="input-wrapper">
+                            <textarea 
+                                id="userInput" 
+                                placeholder="Type your question here..." 
+                                rows="1"
+                                maxlength="500"
+                            ></textarea>
+                            <div class="input-actions">
+                                <button type="button" class="btn-attach" title="Attach file (Coming soon)">
+                                    <i class="fas fa-paperclip"></i>
+                                </button>
+                                <button type="submit" class="btn-send" id="sendBtn">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="char-counter">
+                            <span id="charCount">0</span>/500
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Info Cards -->
+            <div class="info-cards" style="margin-top: 40px;">
+                <div class="info-card">
+                    <i class="fas fa-clock"></i>
+                    <h4>24/7 Availability</h4>
+                    <p>Get instant answers anytime, day or night</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-brain"></i>
+                    <h4>AI-Powered</h4>
+                    <p>Smart responses trained on SPIST information</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Privacy Protected</h4>
+                    <p>Your conversations are secure and confidential</p>
+                </div>
+            </div>
+
+            <!-- Notice -->
+            <div class="notice-box" style="margin-top: 30px;">
+                <i class="fas fa-info-circle"></i>
+                <div>
+                    <strong>Note:</strong> This AI assistant is currently in development. For immediate assistance, please 
+                    <a href="contact.html">contact our offices directly</a> or call (046) 471-1067.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <img src="../spist logo.png" alt="SPIST Logo" class="logo-img">
+                        <span>SPIST</span>
+                    </div>
+                    <p>Home of the Spistians. For more than 26 years, we've been shaping future leaders through quality education.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/spistofficial" aria-label="Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/spistofficial" aria-label="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@spist8592/featured" aria-label="YouTube" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> Tia Maria Bldg., E. Aguinaldo Highway, Anabu 2-A, Imus</li>
+                        <li><i class="fas fa-phone"></i> (046) 471-1067</li>
+                        <li><i class="fas fa-envelope"></i> inquiry@spist.edu.ph</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SPIST. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../spist/main.js?v=20260610"></script>
+    <script src="chatbot.js?v=20260610"></script>
+</body>
+</html>
