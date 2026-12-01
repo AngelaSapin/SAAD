@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Campus Brochure - SPIST</title>
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../spist/styles.css">
+    <style>
+        .brochure-selection-page {
+            min-height: 100vh;
+            background: var(--bg-secondary);
+            padding: 2rem 0;
+        }
+
+        .page-header {
+            background: var(--bg-primary);
+            padding: 2rem 0;
+            box-shadow: 0 2px 10px var(--shadow);
+            margin-bottom: 3rem;
+            border-bottom: 3px solid var(--color-primary);
+        }
+
+        .page-header .container {
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .page-header h1 i {
+            font-size: 2.5rem;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-bottom: 2rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.75rem 1.25rem;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .back-link:hover {
+            background: var(--bg-tertiary);
+            color: var(--color-primary);
+            gap: 0.75rem;
+            transform: translateX(-5px);
+        }
+
+        .brochure-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .brochure-card {
+            background: var(--bg-primary);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .brochure-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 30px var(--shadow-lg);
+            border-color: var(--color-primary);
+        }
+
+        .brochure-card-image {
+            position: relative;
+            height: 250px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .brochure-card-image i {
+            font-size: 6rem;
+            color: rgba(255, 255, 255, 0.3);
+            position: absolute;
+        }
+
+        .brochure-card-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--color-accent);
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .brochure-card-content {
+            padding: 2rem;
+        }
+
+        .brochure-card-title {
+            font-size: 1.75rem;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brochure-card-description {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .brochure-card-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .brochure-card-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+        }
+
+        .brochure-card-features li i {
+            color: var(--color-primary);
+            font-size: 1.1rem;
+        }
+
+        .brochure-card-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .brochure-card-actions .btn {
+            flex: 1;
+            text-align: center;
+            justify-content: center;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-section {
+            background: var(--bg-primary);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            box-shadow: 0 2px 15px var(--shadow);
+        }
+
+        .info-section h3 {
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .info-section p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+            .brochure-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .page-header {
+                padding: 2rem 0 1.5rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.75rem;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .page-header p {
+                font-size: 0.95rem;
+            }
+
+            .brochure-card {
+                padding: 1.5rem;
+            }
+            
+            .back-link {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .brochure-card-actions {
+                flex-direction: column;
+            }
+
+            .brochure-card-actions .btn {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .page-header h1 i {
+                font-size: 1.5rem;
+            }
+            
+            .brochure-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .brochure-card h2 {
+                font-size: 1.5rem;
+            }
+            
+            .brochure-card-actions .btn {
+                font-size: 0.9rem;
+                padding: 0.7rem 1.5rem;
+            }
+            
+            .back-link {
+                font-size: 0.9rem;
+                padding: 0.65rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="brochure-selection-page">
+        <div class="page-header">
+            <div class="container">
+                <h1>
+                    <i class="fas fa-file-pdf"></i>
+                    Campus Brochures
+                </h1>
+                <p>Select a campus to view and download the brochure</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <a href="../spist/index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+
+            <div class="brochure-grid">
+                <!-- Anabu Campus Brochure -->
+                <div class="brochure-card">
+                    <div class="brochure-card-image">
+                        <i class="fas fa-building"></i>
+                        <div class="brochure-card-badge">Main Campus</div>
+                    </div>
+                    <div class="brochure-card-content">
+                        <h2 class="brochure-card-title">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Anabu Campus
+                        </h2>
+                        <p class="brochure-card-description">
+                            Explore our main campus facilities, programs, and achievements. Learn about the comprehensive education opportunities available at SPIST Anabu.
+                        </p>
+                        <ul class="brochure-card-features">
+                            <li>
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>College Programs & Senior High</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-microscope"></i>
+                                <span>Science & Computer Laboratories</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-book"></i>
+                                <span>Extensive Library Resources</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-users"></i>
+                                <span>Student Activities & Organizations</span>
+                            </li>
+                        </ul>
+                        <div class="brochure-card-actions">
+                            <a href="anabu-preview.html" class="btn btn-primary">
+                                <i class="fas fa-eye"></i> View Brochure
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carsadang Bago Campus Brochure -->
+                <div class="brochure-card">
+                    <div class="brochure-card-image" style="background: linear-gradient(135deg, #ff9800, #ffa726);">
+                        <i class="fas fa-school"></i>
+                        <div class="brochure-card-badge">Branch Campus</div>
+                    </div>
+                    <div class="brochure-card-content">
+                        <h2 class="brochure-card-title">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Carsadang Bago Campus
+                        </h2>
+                        <p class="brochure-card-description">
+                            Discover our branch campus with modern facilities and tech-vocational programs. See what makes Carsadang Bago Campus a great choice for your education.
+                        </p>
+                        <ul class="brochure-card-features">
+                            <li>
+                                <i class="fas fa-laptop-code"></i>
+                                <span>Tech-Vocational Programs</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-chalkboard-teacher"></i>
+                                <span>Modern Classrooms</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-futbol"></i>
+                                <span>Sports & Recreation Facilities</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-hands-helping"></i>
+                                <span>Comprehensive Student Support</span>
+                            </li>
+                        </ul>
+                        <div class="brochure-card-actions">
+                            <a href="carsadangbago-preview.html" class="btn btn-primary">
+                                <i class="fas fa-eye"></i> View Brochure
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3>
+                    <i class="fas fa-info-circle"></i>
+                    About Our Brochures
+                </h3>
+                <p>
+                    Our campus brochures provide comprehensive information about SPIST's programs, facilities, faculty, and student life. 
+                    You can view the brochures online, download a digital copy for later reference, or print them directly. 
+                    Each brochure is regularly updated to reflect the latest offerings and achievements of our institution.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../spist/main.js"></script>
+</body>
+</html>

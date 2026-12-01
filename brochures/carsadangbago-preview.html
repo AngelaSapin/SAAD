@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carsadang Bago Campus Brochure - SPIST</title>
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../spist/styles.css">
+    <style>
+        body {
+            padding-top: 0;
+        }
+
+        .brochure-preview-container {
+            min-height: 100vh;
+            background: var(--bg-secondary);
+            padding: 0 0 2rem 0;
+        }
+
+        .brochure-preview-header {
+            background: var(--bg-primary);
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 10px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid #ff9800;
+        }
+
+        .brochure-preview-header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .brochure-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .brochure-title h1 {
+            font-size: 1.75rem;
+            color: var(--color-primary);
+            margin: 0;
+        }
+
+        .brochure-title .campus-badge {
+            background: var(--color-primary);
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .brochure-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .brochure-preview-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--bg-primary);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        .pdf-viewer {
+            width: 100%;
+            height: 80vh;
+            min-height: 600px;
+            border: none;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-bottom: 2rem;
+            margin-top: 1.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.75rem 1.25rem;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .back-link:hover {
+            color: #ff9800;
+            gap: 0.75rem;
+            background: var(--bg-tertiary);
+            transform: translateX(-5px);
+        }
+
+        .brochure-actions .btn-primary {
+            background: #ff9800;
+        }
+
+        .brochure-actions .btn-primary:hover {
+            background: #f57c00;
+        }
+
+        .campus-badge {
+            background: #ff9800;
+        }
+
+        .brochure-title h1 {
+            color: #ff9800;
+        }
+
+        @media (max-width: 768px) {
+            .brochure-preview-header .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .brochure-title {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .brochure-title h1 {
+                font-size: 1.5rem;
+            }
+
+            .brochure-actions {
+                justify-content: center;
+                width: 100%;
+                flex-wrap: wrap;
+            }
+            
+            .back-link {
+                width: 100%;
+                justify-content: center;
+                margin-top: 1rem;
+            }
+
+            .pdf-viewer {
+                height: 70vh;
+                min-height: 500px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .brochure-title h1 {
+                font-size: 1.25rem;
+            }
+            
+            .brochure-actions .btn {
+                font-size: 0.9rem;
+                padding: 0.6rem 1.2rem;
+                flex: 1 1 45%;
+                min-width: 120px;
+            }
+            
+            .back-link {
+                font-size: 0.9rem;
+                padding: 0.65rem 1rem;
+            }
+            
+            .pdf-viewer {
+                height: 60vh;
+                min-height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="brochure-preview-container">
+        <div class="brochure-preview-header">
+            <div class="container">
+                <div class="brochure-title">
+                    <h1><i class="fas fa-file-pdf"></i> Brochure Preview</h1>
+                    <span class="campus-badge"><i class="fas fa-map-marker-alt"></i> Carsadang Bago Campus</span>
+                </div>
+                <div class="brochure-actions">
+                    <a href="../brochure_list/brochure_carsadangbago/carsadangbago_brochure.pdf" 
+                       download="SPIST_Carsadang_Bago_Campus_Brochure.pdf" 
+                       class="btn btn-primary"
+                       title="Download brochure as PDF">
+                        <i class="fas fa-download"></i> Download
+                    </a>
+                    <button onclick="printPDF()" 
+                            class="btn btn-outline"
+                            title="Print brochure PDF">
+                        <i class="fas fa-print"></i> Print
+                    </button>
+                    <a href="brochure-selection.html" 
+                       class="btn btn-light"
+                       title="Back to brochure selection">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <a href="../spist/index.html" class="back-link">
+                <i class="fas fa-home"></i> Back to Homepage
+            </a>
+
+            <div class="brochure-preview-content">
+                <iframe 
+                    src="../brochure_list/brochure_carsadangbago/carsadangbago_brochure.pdf#toolbar=1&navpanes=0&scrollbar=1" 
+                    class="pdf-viewer"
+                    id="pdfViewer"
+                    title="Carsadang Bago Campus Brochure">
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="../spist/main.js"></script>
+    <script>
+        // Print the PDF document (not the webpage)
+        function printPDF() {
+            const iframe = document.getElementById('pdfViewer');
+            
+            try {
+                // Try to focus and print the iframe content
+                iframe.contentWindow.focus();
+                iframe.contentWindow.print();
+            } catch (e) {
+                // Fallback: Open PDF in new window for printing
+                console.log('Direct print not available, opening in new window');
+                const pdfUrl = '../brochure_list/brochure_carsadangbago/carsadangbago_brochure.pdf';
+                const printWindow = window.open(pdfUrl, '_blank');
+                
+                if (printWindow) {
+                    printWindow.onload = function() {
+                        printWindow.print();
+                    };
+                } else {
+                    alert('Please allow pop-ups to print the brochure, or use the download button and print manually.');
+                }
+            }
+        }
+
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Ctrl/Cmd + P for print
+            if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+                e.preventDefault();
+                printPDF();
+            }
+            // Ctrl/Cmd + D for download
+            if ((e.ctrlKey || e.metaKey) && e.key === 'd') {
+                e.preventDefault();
+                document.querySelector('.brochure-actions .btn-primary').click();
+            }
+        });
+    </script>
+</body>
+</html>
